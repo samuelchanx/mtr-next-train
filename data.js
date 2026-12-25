@@ -356,7 +356,7 @@ const MTR_STATIONS = {
    "c": "LHP",
    "tc": "康城",
    "en": "LOHAS Park",
-   "seq": 10.0
+   "seq": 8.0
   }
  ],
  "EAL": [
@@ -454,7 +454,7 @@ const MTR_STATIONS = {
    "c": "LMC",
    "tc": "落馬洲",
    "en": "Lok Ma Chau",
-   "seq": 28.0
+   "seq": 15.0
   }
  ],
  "SIL": [
@@ -939,45 +939,221 @@ const MTR_NAMES = {
   "tc": "馬場",
   "en": "Racecourse"
  },
- "HOK": {
-  "tc": "香港",
-  "en": "Hong Kong"
- },
- "KOW": {
-  "tc": "九龍",
-  "en": "Kowloon"
- },
- "TSY": {
-  "tc": "青衣",
-  "en": "Tsing Yi"
+ "AWE": {
+  "tc": "博覽館",
+  "en": "AsiaWorld-Expo"
  },
  "AIR": {
   "tc": "機場",
   "en": "Airport"
  },
- "AWE": {
-  "tc": "博覽館",
-  "en": "AsiaWorld-Expo"
+ "TSY": {
+  "tc": "青衣",
+  "en": "Tsing Yi"
  },
- "OLY": {
-  "tc": "奧運",
-  "en": "Olympic"
+ "KOW": {
+  "tc": "九龍",
+  "en": "Kowloon"
  },
- "NAC": {
-  "tc": "南昌",
-  "en": "Nam Cheong"
- },
- "LAK": {
-  "tc": "茘景",
-  "en": "Lai King"
+ "HOK": {
+  "tc": "香港",
+  "en": "Hong Kong"
  },
  "SUN": {
   "tc": "欣澳",
   "en": "Sunny Bay"
  },
- "TUC": {
-  "tc": "東涌",
-  "en": "Tung Chung"
+ "DIS": {
+  "tc": "迪士尼",
+  "en": "Disneyland Resort"
+ },
+ "LOW": {
+  "tc": "羅湖",
+  "en": "Lo Wu"
+ },
+ "SHS": {
+  "tc": "上水",
+  "en": "Sheung Shui"
+ },
+ "FAN": {
+  "tc": "粉嶺",
+  "en": "Fanling"
+ },
+ "TWO": {
+  "tc": "太和",
+  "en": "Tai Wo"
+ },
+ "TAP": {
+  "tc": "大埔墟",
+  "en": "Tai Po Market"
+ },
+ "UNI": {
+  "tc": "大學",
+  "en": "University"
+ },
+ "FOT": {
+  "tc": "火炭",
+  "en": "Fo Tan"
+ },
+ "SHT": {
+  "tc": "沙田",
+  "en": "Sha Tin"
+ },
+ "TAW": {
+  "tc": "大圍",
+  "en": "Tai Wai"
+ },
+ "KOT": {
+  "tc": "九龍塘",
+  "en": "Kowloon Tong"
+ },
+ "MKK": {
+  "tc": "旺角東",
+  "en": "Mong Kok East"
+ },
+ "HUH": {
+  "tc": "紅磡",
+  "en": "Hung Hom"
+ },
+ "EXC": {
+  "tc": "會展",
+  "en": "Exhibition Centre"
+ },
+ "ADM": {
+  "tc": "金鐘",
+  "en": "Admiralty"
+ },
+ "LMC": {
+  "tc": "落馬洲",
+  "en": "Lok Ma Chau"
+ },
+ "CHW": {
+  "tc": "柴灣",
+  "en": "Chai Wan"
+ },
+ "HFC": {
+  "tc": "杏花邨",
+  "en": "Heng Fa Chuen"
+ },
+ "SKW": {
+  "tc": "筲箕灣",
+  "en": "Shau Kei Wan"
+ },
+ "SWH": {
+  "tc": "西灣河",
+  "en": "Sai Wan Ho"
+ },
+ "TAK": {
+  "tc": "太古",
+  "en": "Tai Koo"
+ },
+ "QUB": {
+  "tc": "鰂魚涌",
+  "en": "Quarry Bay"
+ },
+ "NOP": {
+  "tc": "北角",
+  "en": "North Point"
+ },
+ "FOH": {
+  "tc": "炮台山",
+  "en": "Fortress Hill"
+ },
+ "TIH": {
+  "tc": "天后",
+  "en": "Tin Hau"
+ },
+ "CAB": {
+  "tc": "銅鑼灣",
+  "en": "Causeway Bay"
+ },
+ "WAC": {
+  "tc": "灣仔",
+  "en": "Wan Chai"
+ },
+ "CEN": {
+  "tc": "中環",
+  "en": "Central"
+ },
+ "SHW": {
+  "tc": "上環",
+  "en": "Sheung Wan"
+ },
+ "SYP": {
+  "tc": "西營盤",
+  "en": "Sai Ying Pun"
+ },
+ "HKU": {
+  "tc": "香港大學",
+  "en": "HKU"
+ },
+ "KET": {
+  "tc": "堅尼地城",
+  "en": "Kennedy Town"
+ },
+ "TIK": {
+  "tc": "調景嶺",
+  "en": "Tiu Keng Leng"
+ },
+ "YAT": {
+  "tc": "油塘",
+  "en": "Yau Tong"
+ },
+ "LAT": {
+  "tc": "藍田",
+  "en": "Lam Tin"
+ },
+ "KWT": {
+  "tc": "觀塘",
+  "en": "Kwun Tong"
+ },
+ "NTK": {
+  "tc": "牛頭角",
+  "en": "Ngau Tau Kok"
+ },
+ "KOB": {
+  "tc": "九龍灣",
+  "en": "Kowloon Bay"
+ },
+ "CHH": {
+  "tc": "彩虹",
+  "en": "Choi Hung"
+ },
+ "DIH": {
+  "tc": "鑽石山",
+  "en": "Diamond Hill"
+ },
+ "WTS": {
+  "tc": "黃大仙",
+  "en": "Wong Tai Sin"
+ },
+ "LOF": {
+  "tc": "樂富",
+  "en": "Lok Fu"
+ },
+ "SKM": {
+  "tc": "石硤尾",
+  "en": "Shek Kip Mei"
+ },
+ "PRE": {
+  "tc": "太子",
+  "en": "Prince Edward"
+ },
+ "MOK": {
+  "tc": "旺角",
+  "en": "Mong Kok"
+ },
+ "YMT": {
+  "tc": "油麻地",
+  "en": "Yau Ma Tei"
+ },
+ "HOM": {
+  "tc": "何文田",
+  "en": "Ho Man Tin"
+ },
+ "WHA": {
+  "tc": "黃埔",
+  "en": "Whampoa"
  },
  "WKS": {
   "tc": "烏溪沙",
@@ -1011,17 +1187,9 @@ const MTR_NAMES = {
   "tc": "車公廟",
   "en": "Che Kung Temple"
  },
- "TAW": {
-  "tc": "大圍",
-  "en": "Tai Wai"
- },
  "HIK": {
   "tc": "顯徑",
   "en": "Hin Keng"
- },
- "DIH": {
-  "tc": "鑽石山",
-  "en": "Diamond Hill"
  },
  "KAT": {
   "tc": "啟德",
@@ -1035,14 +1203,6 @@ const MTR_NAMES = {
   "tc": "土瓜灣",
   "en": "To Kwa Wan"
  },
- "HOM": {
-  "tc": "何文田",
-  "en": "Ho Man Tin"
- },
- "HUH": {
-  "tc": "紅磡",
-  "en": "Hung Hom"
- },
  "ETS": {
   "tc": "尖東",
   "en": "East Tsim Sha Tsui"
@@ -1050,6 +1210,10 @@ const MTR_NAMES = {
  "AUS": {
   "tc": "柯士甸",
   "en": "Austin"
+ },
+ "NAC": {
+  "tc": "南昌",
+  "en": "Nam Cheong"
  },
  "MEF": {
   "tc": "美孚",
@@ -1083,89 +1247,69 @@ const MTR_NAMES = {
   "tc": "屯門",
   "en": "Tuen Mun"
  },
- "NOP": {
-  "tc": "北角",
-  "en": "North Point"
+ "TUC": {
+  "tc": "東涌",
+  "en": "Tung Chung"
  },
- "QUB": {
-  "tc": "鰂魚涌",
-  "en": "Quarry Bay"
+ "LAK": {
+  "tc": "茘景",
+  "en": "Lai King"
  },
- "YAT": {
-  "tc": "油塘",
-  "en": "Yau Tong"
- },
- "TIK": {
-  "tc": "調景嶺",
-  "en": "Tiu Keng Leng"
- },
- "TKO": {
-  "tc": "將軍澳",
-  "en": "Tseung Kwan O"
- },
- "HAH": {
-  "tc": "坑口",
-  "en": "Hang Hau"
+ "OLY": {
+  "tc": "奧運",
+  "en": "Olympic"
  },
  "POA": {
   "tc": "寶琳",
   "en": "Po Lam"
  },
+ "HAH": {
+  "tc": "坑口",
+  "en": "Hang Hau"
+ },
+ "TKO": {
+  "tc": "將軍澳",
+  "en": "Tseung Kwan O"
+ },
  "LHP": {
   "tc": "康城",
   "en": "LOHAS Park"
  },
- "ADM": {
-  "tc": "金鐘",
-  "en": "Admiralty"
+ "TSW": {
+  "tc": "荃灣",
+  "en": "Tsuen Wan"
  },
- "EXC": {
-  "tc": "會展",
-  "en": "Exhibition Centre"
+ "TWH": {
+  "tc": "大窩口",
+  "en": "Tai Wo Hau"
  },
- "MKK": {
-  "tc": "旺角東",
-  "en": "Mong Kok East"
+ "KWH": {
+  "tc": "葵興",
+  "en": "Kwai Hing"
  },
- "KOT": {
-  "tc": "九龍塘",
-  "en": "Kowloon Tong"
+ "KWF": {
+  "tc": "葵芳",
+  "en": "Kwai Fong"
  },
- "SHT": {
-  "tc": "沙田",
-  "en": "Sha Tin"
+ "LCK": {
+  "tc": "茘枝角",
+  "en": "Lai Chi Kok"
  },
- "FOT": {
-  "tc": "火炭",
-  "en": "Fo Tan"
+ "CSW": {
+  "tc": "長沙灣",
+  "en": "Cheung Sha Wan"
  },
- "UNI": {
-  "tc": "大學",
-  "en": "University"
+ "SSP": {
+  "tc": "深水埗",
+  "en": "Sham Shui Po"
  },
- "TAP": {
-  "tc": "大埔墟",
-  "en": "Tai Po Market"
+ "JOR": {
+  "tc": "佐敦",
+  "en": "Jordan"
  },
- "TWO": {
-  "tc": "太和",
-  "en": "Tai Wo"
- },
- "FAN": {
-  "tc": "粉嶺",
-  "en": "Fanling"
- },
- "SHS": {
-  "tc": "上水",
-  "en": "Sheung Shui"
- },
- "LOW": {
-  "tc": "羅湖",
-  "en": "Lo Wu"
- },
- "LMC": {
-  "tc": "落馬洲",
-  "en": "Lok Ma Chau"
+ "TST": {
+  "tc": "尖沙咀",
+  "en": "Tsim Sha Tsui"
  },
  "OCP": {
   "tc": "海洋公園",
@@ -1182,149 +1326,3089 @@ const MTR_NAMES = {
  "SOH": {
   "tc": "海怡半島",
   "en": "South Horizons"
- },
- "CEN": {
-  "tc": "中環",
-  "en": "Central"
- },
- "TST": {
-  "tc": "尖沙咀",
-  "en": "Tsim Sha Tsui"
- },
- "JOR": {
-  "tc": "佐敦",
-  "en": "Jordan"
- },
- "YMT": {
-  "tc": "油麻地",
-  "en": "Yau Ma Tei"
- },
- "MOK": {
-  "tc": "旺角",
-  "en": "Mong Kok"
- },
- "PRE": {
-  "tc": "太子",
-  "en": "Prince Edward"
- },
- "SSP": {
-  "tc": "深水埗",
-  "en": "Sham Shui Po"
- },
- "CSW": {
-  "tc": "長沙灣",
-  "en": "Cheung Sha Wan"
- },
- "LCK": {
-  "tc": "茘枝角",
-  "en": "Lai Chi Kok"
- },
- "KWF": {
-  "tc": "葵芳",
-  "en": "Kwai Fong"
- },
- "KWH": {
-  "tc": "葵興",
-  "en": "Kwai Hing"
- },
- "TWH": {
-  "tc": "大窩口",
-  "en": "Tai Wo Hau"
- },
- "TSW": {
-  "tc": "荃灣",
-  "en": "Tsuen Wan"
- },
- "KET": {
-  "tc": "堅尼地城",
-  "en": "Kennedy Town"
- },
- "HKU": {
-  "tc": "香港大學",
-  "en": "HKU"
- },
- "SYP": {
-  "tc": "西營盤",
-  "en": "Sai Ying Pun"
- },
- "SHW": {
-  "tc": "上環",
-  "en": "Sheung Wan"
- },
- "WAC": {
-  "tc": "灣仔",
-  "en": "Wan Chai"
- },
- "CAB": {
-  "tc": "銅鑼灣",
-  "en": "Causeway Bay"
- },
- "TIH": {
-  "tc": "天后",
-  "en": "Tin Hau"
- },
- "FOH": {
-  "tc": "炮台山",
-  "en": "Fortress Hill"
- },
- "TAK": {
-  "tc": "太古",
-  "en": "Tai Koo"
- },
- "SWH": {
-  "tc": "西灣河",
-  "en": "Sai Wan Ho"
- },
- "SKW": {
-  "tc": "筲箕灣",
-  "en": "Shau Kei Wan"
- },
- "HFC": {
-  "tc": "杏花邨",
-  "en": "Heng Fa Chuen"
- },
- "CHW": {
-  "tc": "柴灣",
-  "en": "Chai Wan"
- },
- "WHA": {
-  "tc": "黃埔",
-  "en": "Whampoa"
- },
- "SKM": {
-  "tc": "石硤尾",
-  "en": "Shek Kip Mei"
- },
- "LOF": {
-  "tc": "樂富",
-  "en": "Lok Fu"
- },
- "WTS": {
-  "tc": "黃大仙",
-  "en": "Wong Tai Sin"
- },
- "CHH": {
-  "tc": "彩虹",
-  "en": "Choi Hung"
- },
- "KOB": {
-  "tc": "九龍灣",
-  "en": "Kowloon Bay"
- },
- "NTK": {
-  "tc": "牛頭角",
-  "en": "Ngau Tau Kok"
- },
- "KWT": {
-  "tc": "觀塘",
-  "en": "Kwun Tong"
- },
- "LAT": {
-  "tc": "藍田",
-  "en": "Lam Tin"
- },
- "DIS": {
-  "tc": "迪士尼",
-  "en": "Disneyland Resort"
  }
 };
+
+const MTR_STATION_META = {
+ "AEL-HOK": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "AWE",
+     "tc": "博覽館",
+     "en": "AsiaWorld-Expo"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "AEL-KOW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "AWE",
+     "tc": "博覽館",
+     "en": "AsiaWorld-Expo"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "AEL-TSY": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "AWE",
+     "tc": "博覽館",
+     "en": "AsiaWorld-Expo"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "AEL-AIR": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "AWE",
+     "tc": "博覽館",
+     "en": "AsiaWorld-Expo"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "AEL-AWE": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TCL-HOK": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUC",
+     "tc": "東涌",
+     "en": "Tung Chung"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "TCL-KOW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUC",
+     "tc": "東涌",
+     "en": "Tung Chung"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TCL-OLY": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUC",
+     "tc": "東涌",
+     "en": "Tung Chung"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TCL-NAC": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUC",
+     "tc": "東涌",
+     "en": "Tung Chung"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TCL-LAK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUC",
+     "tc": "東涌",
+     "en": "Tung Chung"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TCL-TSY": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUC",
+     "tc": "東涌",
+     "en": "Tung Chung"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TCL-SUN": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUC",
+     "tc": "東涌",
+     "en": "Tung Chung"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TCL-TUC": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "HOK",
+     "tc": "香港",
+     "en": "Hong Kong"
+    }
+   ]
+  }
+ },
+ "TML-WKS": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "TML-MOS": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-HEO": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-TSH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-SHM": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-CIO": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-STW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-CKT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-TAW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-HIK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-DIH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-KAT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-SUW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-TKW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-HOM": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-HUH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-ETS": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-AUS": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-NAC": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-MEF": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-TWW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-KSR": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-YUL": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-LOP": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-TIS": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-SIH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TUM",
+     "tc": "屯門",
+     "en": "Tuen Mun"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TML-TUM": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "WKS",
+     "tc": "烏溪沙",
+     "en": "Wu Kai Sha"
+    }
+   ]
+  }
+ },
+ "TKL-NOP": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "POA",
+     "tc": "寶琳",
+     "en": "Po Lam"
+    },
+    {
+     "c": "LHP",
+     "tc": "康城",
+     "en": "LOHAS Park"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "TKL-QUB": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "POA",
+     "tc": "寶琳",
+     "en": "Po Lam"
+    },
+    {
+     "c": "LHP",
+     "tc": "康城",
+     "en": "LOHAS Park"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "NOP",
+     "tc": "北角",
+     "en": "North Point"
+    }
+   ]
+  }
+ },
+ "TKL-YAT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "POA",
+     "tc": "寶琳",
+     "en": "Po Lam"
+    },
+    {
+     "c": "LHP",
+     "tc": "康城",
+     "en": "LOHAS Park"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "NOP",
+     "tc": "北角",
+     "en": "North Point"
+    }
+   ]
+  }
+ },
+ "TKL-TIK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "POA",
+     "tc": "寶琳",
+     "en": "Po Lam"
+    },
+    {
+     "c": "LHP",
+     "tc": "康城",
+     "en": "LOHAS Park"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "NOP",
+     "tc": "北角",
+     "en": "North Point"
+    }
+   ]
+  }
+ },
+ "TKL-TKO": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "POA",
+     "tc": "寶琳",
+     "en": "Po Lam"
+    },
+    {
+     "c": "LHP",
+     "tc": "康城",
+     "en": "LOHAS Park"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "NOP",
+     "tc": "北角",
+     "en": "North Point"
+    }
+   ]
+  }
+ },
+ "TKL-HAH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "POA",
+     "tc": "寶琳",
+     "en": "Po Lam"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "NOP",
+     "tc": "北角",
+     "en": "North Point"
+    }
+   ]
+  }
+ },
+ "TKL-POA": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "NOP",
+     "tc": "北角",
+     "en": "North Point"
+    }
+   ]
+  }
+ },
+ "TKL-LHP": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "NOP",
+     "tc": "北角",
+     "en": "North Point"
+    }
+   ]
+  }
+ },
+ "EAL-ADM": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "EAL-EXC": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-HUH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-MKK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-KOT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-TAW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-SHT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-RAC": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-FOT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-UNI": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-TAP": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-TWO": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-FAN": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-SHS": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "LOW",
+     "tc": "羅湖",
+     "en": "Lo Wu"
+    },
+    {
+     "c": "LMC",
+     "tc": "落馬洲",
+     "en": "Lok Ma Chau"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-LOW": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "EAL-LMC": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "SIL-ADM": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "SOH",
+     "tc": "海怡半島",
+     "en": "South Horizons"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "SIL-OCP": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "SOH",
+     "tc": "海怡半島",
+     "en": "South Horizons"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "SIL-WCH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "SOH",
+     "tc": "海怡半島",
+     "en": "South Horizons"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "SIL-LET": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "SOH",
+     "tc": "海怡半島",
+     "en": "South Horizons"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "SIL-SOH": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "ADM",
+     "tc": "金鐘",
+     "en": "Admiralty"
+    }
+   ]
+  }
+ },
+ "TWL-CEN": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "TWL-ADM": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-TST": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-JOR": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-YMT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-MOK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-PRE": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-SSP": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-CSW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-LCK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-MEF": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-LAK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-KWF": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-KWH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-TWH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TSW",
+     "tc": "荃灣",
+     "en": "Tsuen Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "TWL-TSW": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "CEN",
+     "tc": "中環",
+     "en": "Central"
+    }
+   ]
+  }
+ },
+ "ISL-KET": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "ISL-HKU": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-SYP": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-SHW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-CEN": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-ADM": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-WAC": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-CAB": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-TIH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-FOH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-NOP": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-QUB": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-TAK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-SWH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-SKW": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-HFC": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "CHW",
+     "tc": "柴灣",
+     "en": "Chai Wan"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "ISL-CHW": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "KET",
+     "tc": "堅尼地城",
+     "en": "Kennedy Town"
+    }
+   ]
+  }
+ },
+ "KTL-WHA": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "KTL-HOM": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-YMT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-MOK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-PRE": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-SKM": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-KOT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-LOF": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-WTS": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-DIH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-CHH": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-KOB": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-NTK": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-KWT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-LAT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-YAT": {
+  "dirs": [
+   "UP",
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "TIK",
+     "tc": "調景嶺",
+     "en": "Tiu Keng Leng"
+    }
+   ],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "KTL-TIK": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "WHA",
+     "tc": "黃埔",
+     "en": "Whampoa"
+    }
+   ]
+  }
+ },
+ "DRL-DIS": {
+  "dirs": [
+   "UP"
+  ],
+  "termini": {
+   "UP": [
+    {
+     "c": "SUN",
+     "tc": "欣澳",
+     "en": "Sunny Bay"
+    }
+   ],
+   "DOWN": []
+  }
+ },
+ "DRL-SUN": {
+  "dirs": [
+   "DOWN"
+  ],
+  "termini": {
+   "UP": [],
+   "DOWN": [
+    {
+     "c": "DIS",
+     "tc": "迪士尼",
+     "en": "Disneyland Resort"
+    }
+   ]
+  }
+ }
+};
+
+const MTR_INTERCHANGES = {
+ "AEL-HOK": [
+  {
+   "line": "TCL",
+   "sta": "HOK",
+   "walkMin": 2,
+   "crossStation": false
+  },
+  {
+   "line": "TWL",
+   "sta": "CEN",
+   "walkMin": 5,
+   "crossStation": true
+  },
+  {
+   "line": "ISL",
+   "sta": "CEN",
+   "walkMin": 5,
+   "crossStation": true
+  }
+ ],
+ "AEL-KOW": [
+  {
+   "line": "TCL",
+   "sta": "KOW",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "AEL-TSY": [
+  {
+   "line": "TCL",
+   "sta": "TSY",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TCL-HOK": [
+  {
+   "line": "AEL",
+   "sta": "HOK",
+   "walkMin": 2,
+   "crossStation": false
+  },
+  {
+   "line": "TWL",
+   "sta": "CEN",
+   "walkMin": 5,
+   "crossStation": true
+  },
+  {
+   "line": "ISL",
+   "sta": "CEN",
+   "walkMin": 5,
+   "crossStation": true
+  }
+ ],
+ "TCL-KOW": [
+  {
+   "line": "AEL",
+   "sta": "KOW",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TCL-NAC": [
+  {
+   "line": "TML",
+   "sta": "NAC",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TCL-LAK": [
+  {
+   "line": "TWL",
+   "sta": "LAK",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "TCL-TSY": [
+  {
+   "line": "AEL",
+   "sta": "TSY",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TCL-SUN": [
+  {
+   "line": "DRL",
+   "sta": "SUN",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TML-TAW": [
+  {
+   "line": "EAL",
+   "sta": "TAW",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TML-DIH": [
+  {
+   "line": "KTL",
+   "sta": "DIH",
+   "walkMin": 3,
+   "crossStation": false
+  }
+ ],
+ "TML-HOM": [
+  {
+   "line": "KTL",
+   "sta": "HOM",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TML-HUH": [
+  {
+   "line": "EAL",
+   "sta": "HUH",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TML-ETS": [
+  {
+   "line": "TWL",
+   "sta": "TST",
+   "walkMin": 5,
+   "crossStation": true
+  }
+ ],
+ "TML-NAC": [
+  {
+   "line": "TCL",
+   "sta": "NAC",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "TML-MEF": [
+  {
+   "line": "TWL",
+   "sta": "MEF",
+   "walkMin": 4,
+   "crossStation": false
+  }
+ ],
+ "TKL-NOP": [
+  {
+   "line": "ISL",
+   "sta": "NOP",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "TKL-QUB": [
+  {
+   "line": "ISL",
+   "sta": "QUB",
+   "walkMin": 4,
+   "crossStation": false
+  }
+ ],
+ "TKL-YAT": [
+  {
+   "line": "KTL",
+   "sta": "YAT",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "TKL-TIK": [
+  {
+   "line": "KTL",
+   "sta": "TIK",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "EAL-ADM": [
+  {
+   "line": "SIL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "TWL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "ISL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  }
+ ],
+ "EAL-HUH": [
+  {
+   "line": "TML",
+   "sta": "HUH",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "EAL-KOT": [
+  {
+   "line": "KTL",
+   "sta": "KOT",
+   "walkMin": 3,
+   "crossStation": false
+  }
+ ],
+ "EAL-TAW": [
+  {
+   "line": "TML",
+   "sta": "TAW",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "SIL-ADM": [
+  {
+   "line": "EAL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "TWL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "ISL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  }
+ ],
+ "TWL-CEN": [
+  {
+   "line": "ISL",
+   "sta": "CEN",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "TCL",
+   "sta": "HOK",
+   "walkMin": 5,
+   "crossStation": true
+  },
+  {
+   "line": "AEL",
+   "sta": "HOK",
+   "walkMin": 5,
+   "crossStation": true
+  }
+ ],
+ "TWL-ADM": [
+  {
+   "line": "EAL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "SIL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "ISL",
+   "sta": "ADM",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "TWL-TST": [
+  {
+   "line": "TML",
+   "sta": "ETS",
+   "walkMin": 5,
+   "crossStation": true
+  }
+ ],
+ "TWL-YMT": [
+  {
+   "line": "KTL",
+   "sta": "YMT",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "TWL-MOK": [
+  {
+   "line": "KTL",
+   "sta": "MOK",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "TWL-PRE": [
+  {
+   "line": "KTL",
+   "sta": "PRE",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "TWL-MEF": [
+  {
+   "line": "TML",
+   "sta": "MEF",
+   "walkMin": 4,
+   "crossStation": false
+  }
+ ],
+ "TWL-LAK": [
+  {
+   "line": "TCL",
+   "sta": "LAK",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "ISL-CEN": [
+  {
+   "line": "TWL",
+   "sta": "CEN",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "TCL",
+   "sta": "HOK",
+   "walkMin": 5,
+   "crossStation": true
+  },
+  {
+   "line": "AEL",
+   "sta": "HOK",
+   "walkMin": 5,
+   "crossStation": true
+  }
+ ],
+ "ISL-ADM": [
+  {
+   "line": "EAL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "SIL",
+   "sta": "ADM",
+   "walkMin": 3,
+   "crossStation": false
+  },
+  {
+   "line": "TWL",
+   "sta": "ADM",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "ISL-NOP": [
+  {
+   "line": "TKL",
+   "sta": "NOP",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "ISL-QUB": [
+  {
+   "line": "TKL",
+   "sta": "QUB",
+   "walkMin": 4,
+   "crossStation": false
+  }
+ ],
+ "KTL-HOM": [
+  {
+   "line": "TML",
+   "sta": "HOM",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ],
+ "KTL-YMT": [
+  {
+   "line": "TWL",
+   "sta": "YMT",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "KTL-MOK": [
+  {
+   "line": "TWL",
+   "sta": "MOK",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "KTL-PRE": [
+  {
+   "line": "TWL",
+   "sta": "PRE",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "KTL-KOT": [
+  {
+   "line": "EAL",
+   "sta": "KOT",
+   "walkMin": 3,
+   "crossStation": false
+  }
+ ],
+ "KTL-DIH": [
+  {
+   "line": "TML",
+   "sta": "DIH",
+   "walkMin": 3,
+   "crossStation": false
+  }
+ ],
+ "KTL-YAT": [
+  {
+   "line": "TKL",
+   "sta": "YAT",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "KTL-TIK": [
+  {
+   "line": "TKL",
+   "sta": "TIK",
+   "walkMin": 1,
+   "crossStation": false
+  }
+ ],
+ "DRL-SUN": [
+  {
+   "line": "TCL",
+   "sta": "SUN",
+   "walkMin": 2,
+   "crossStation": false
+  }
+ ]
+};
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    MTR_LINES,
+    MTR_STATIONS,
+    MTR_TERMINI,
+    MTR_NAMES,
+    MTR_STATION_META,
+    MTR_INTERCHANGES,
+  };
+}
