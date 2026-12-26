@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#007D80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%87%3C/text%3E%3C/svg%3E">
 <title>MTR 下一班車 Next Train — 港鐵實時到站時間（免安裝 App）</title>
-<meta name="description" content="免費網頁即時查詢港鐵下一班車：揀線路、揀車站，兩個方向嘅班次、月台同到站時間一目了然。Live MTR next-train arrival times for all 10 lines — free in your browser, no app install. Data from data.gov.hk.">
+<meta name="description" content="免費網頁即時查詢港鐵下一班車：揀線路、揀車站，兩個方向嘅班次、月台、支線、尾班車提示同轉乘對比一目了然。Live MTR next-train arrival times for all 10 lines — free in your browser, no app install. Data from data.gov.hk.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://samuelchanx.github.io/mtr-next-train/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MTR 下一班車 · MTR Next Train">
 <meta property="og:title" content="MTR 下一班車 Next Train — 港鐵實時到站時間（免安裝 App）">
-<meta property="og:description" content="揀線路 → 揀車站 → 即睇兩個方向嘅下一班車。Live MTR arrivals, every line and station, no app needed.">
+<meta property="og:description" content="揀線路 → 揀車站 → 即睇兩個方向嘅下一班車、支線終點同同站轉乘接駁。Live MTR arrivals, every line and station, no app needed.">
 <meta property="og:url" content="https://samuelchanx.github.io/mtr-next-train/">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:locale:alternate" content="en_US">
@@ -19,19 +20,22 @@
 <meta name="twitter:title" content="MTR 下一班車 Next Train — 港鐵實時到站（免安裝 App）">
 <meta name="twitter:description" content="Live MTR next-train arrivals for every line and station, right in your browser.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"MTR 下一班車 · MTR Next Train","alternateName":"港鐵實時班次查詢","url":"https://samuelchanx.github.io/mtr-next-train/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-Hant","en"],"description":"Live MTR next-train arrival times for all MTR lines and stations in the browser, no app install required.","creator":{"@type":"Organization","name":"BeyondLabs Studio","url":"https://beyondlabs.studio/"},"author":{"@type":"Organization","name":"BeyondLabs Studio","url":"https://beyondlabs.studio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"HKD"},"featureList":["Real-time next train arrivals","All 10 MTR lines","Both directions and all platforms","Auto refresh","Traditional Chinese and English"]}
+{"@context":"https://schema.org","@type":"WebApplication","name":"MTR 下一班車 · MTR Next Train","alternateName":"港鐵實時班次查詢","url":"https://samuelchanx.github.io/mtr-next-train/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-Hant","en"],"description":"Live MTR next-train arrival times for all MTR lines and stations in the browser, no app install required.","creator":{"@type":"Organization","name":"BeyondLabs Studio","url":"https://beyondlabs.studio/"},"author":{"@type":"Organization","name":"BeyondLabs Studio","url":"https://beyondlabs.studio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"HKD"},"featureList":["Real-time next train arrivals","All 10 MTR lines","Branch and short-turn clarity","Interchange transfer feasibility","Auto refresh","Traditional Chinese and English"]}
 </script>
 <script src="data.js"></script>
+<script src="schedule.js"></script>
 <style>
   :root {
     --bg: #f4f6f8; --card: #ffffff; --ink: #1c2430; --muted: #66707d;
     --line: #e3e8ee; --accent: #007D80; --danger: #c62828; --warn-bg: #fff7e0;
-    --warn-ink: #8a6100; --urgent: #e53935;
+    --warn-ink: #8a6100; --urgent: #e53935; --ok-bg: #e7f6ed; --ok-ink: #136534;
+    --danger-bg: #fdecec; --tag-bg: #eef2f6;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #12161c; --card: #1b222c; --ink: #e8edf3; --muted: #93a0af;
       --line: #2a3441; --warn-bg: #3a2f10; --warn-ink: #ffd54f;
+      --ok-bg: #133123; --ok-ink: #7ee2a8; --danger-bg: #3b181b; --tag-bg: #26303d;
     }
   }
   * { box-sizing: border-box; }
@@ -47,13 +51,14 @@
   #clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
   .step { margin-top: 18px; }
   .step-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; letter-spacing: .3px; }
-  #lineChips { display: flex; flex-wrap: wrap; gap: 8px; }
+  #lineChips, #pinChips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px;
     background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
     font-size: 14.5px; color: var(--ink); cursor: pointer; transition: border-color .15s, box-shadow .15s;
   }
   .chip .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .chip small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
   .chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); font-weight: 600; }
   #stationGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
   .stn {
@@ -71,44 +76,103 @@
   }
   .station-title { font-size: 22px; font-weight: 700; }
   .station-title .en { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
-  #xfer { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-  .xfer-chip {
+  .pin-btn, .xfer-chip {
     font-size: 12px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
     background: var(--card); border: 1px solid var(--line); color: var(--muted);
   }
+  .pin-btn[aria-pressed="true"], .xfer-chip[aria-expanded="true"] {
+    border-color: var(--accent); color: var(--accent); font-weight: 600;
+  }
+  #xfer { display: inline-flex; gap: 6px; flex-wrap: wrap; }
   .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   #dataTime { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #dataTime.stale { color: var(--warn-ink); font-weight: 600; }
   #refreshBtn {
     font-size: 13px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
     background: var(--card); color: var(--ink); border: 1.5px solid var(--line); font-variant-numeric: tabular-nums;
   }
   #refreshBtn:disabled { opacity: .5; cursor: default; }
-  #banner { display: none; margin-top: 10px; background: var(--warn-bg); color: var(--warn-ink);
-    border-radius: 10px; padding: 10px 12px; font-size: 14px; }
-  #banner a { color: inherit; }
-  #error { display: none; margin-top: 10px; color: var(--danger); font-size: 14px; }
-  .dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  #banner { display: none; margin-top: 10px; }
+  .banner-item {
+    background: var(--warn-bg); color: var(--warn-ink);
+    border-radius: 10px; padding: 9px 12px; font-size: 13.5px; line-height: 1.5;
+  }
+  .banner-item + .banner-item { margin-top: 6px; }
+  .banner-item a { color: inherit; font-weight: 600; margin-left: 4px; }
+  #error {
+    display: none; margin-top: 10px; color: var(--danger); background: var(--danger-bg);
+    border-radius: 10px; padding: 9px 12px; font-size: 13.5px;
+  }
+  /* interchange transfer feasibility panel */
+  #xferPanel {
+    margin-top: 12px; background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 12px 14px;
+  }
+  .xfer-panel-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 9px; border-bottom: 1px solid var(--line);
+  }
+  .xfer-panel-title { font-size: 13.5px; font-weight: 700; }
+  .xfer-bases { display: flex; gap: 6px; flex-wrap: wrap; }
+  .xfer-base {
+    font-size: 11.5px; padding: 3px 9px; border-radius: 999px; cursor: pointer;
+    background: var(--bg); border: 1px solid var(--line); color: var(--muted);
+  }
+  .xfer-base[aria-pressed="true"] {
+    border-color: var(--accent); color: var(--accent); font-weight: 600; background: var(--card);
+  }
+  .xfer-group { padding-top: 10px; }
+  .xfer-group + .xfer-group { margin-top: 10px; border-top: 1px solid var(--line); }
+  .xfer-line-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .xfer-walk { font-size: 12px; color: var(--muted); }
+  .xfer-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 5px 0; font-size: 13px;
+  }
+  .xfer-dir { font-weight: 600; }
+  .xfer-detail { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .verdict {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+  }
+  .verdict.catchable { background: var(--ok-bg); color: var(--ok-ink); }
+  .verdict.tight { background: var(--warn-bg); color: var(--warn-ink); }
+  .verdict.missed_last, .verdict.closed { background: var(--danger-bg); color: var(--danger); }
+  /* directions & trains */
+  .dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; transition: opacity .15s; }
+  .dirs.is-stale { opacity: .78; }
   @media (max-width: 560px) { .dirs { grid-template-columns: 1fr; } }
   .dir-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .dir-card.full-span { grid-column: 1 / -1; }
   .dir-head { padding: 10px 14px 8px; border-bottom: 1px solid var(--line); }
   .dir-title { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
   .dir-arrow { font-size: 13px; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 6px; }
   .dir-dests { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .last-train-note {
+    margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--warn-ink);
+    background: var(--warn-bg); border-radius: 7px; padding: 4px 8px;
+  }
   .train { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .train:last-child { border-bottom: none; }
   .ttnt { min-width: 74px; text-align: center; font-weight: 800; font-size: 20px; color: var(--accent); font-variant-numeric: tabular-nums; }
   .ttnt small { display: block; font-size: 10px; font-weight: 500; color: var(--muted); }
-  .ttnt.urgent { color: var(--urgent); animation: pulse 1.2s ease-in-out infinite; }
+  .ttnt.urgent { color: var(--urgent); font-size: 17px; animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .45; } }
   .t-main { flex: 1; min-width: 0; }
-  .t-dest { font-size: 15px; font-weight: 600; }
-  .t-dest .en { font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 5px; }
+  .t-dest { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .t-dest .en { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .tag {
+    display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+    background: var(--tag-bg); color: var(--muted); white-space: nowrap;
+  }
+  .tag.tag-rac { background: var(--warn-bg); color: var(--warn-ink); }
+  .tag.tag-short { background: var(--danger-bg); color: var(--danger); }
+  .tag.tag-branch { border: 1px solid var(--line); color: var(--ink); background: transparent; }
   .t-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
   .plat {
     flex: none; font-size: 12px; font-weight: 700; color: var(--muted);
     border: 1.5px solid var(--line); border-radius: 8px; padding: 3px 8px; white-space: nowrap;
   }
-  .train.invalid { opacity: .45; }
+  .train.invalid { opacity: .48; }
   .empty { padding: 18px 14px; color: var(--muted); font-size: 14px; text-align: center; }
   /* about / SEO */
   .about { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 13.5px; line-height: 1.75; color: var(--muted); }
@@ -130,6 +194,11 @@
     <span id="clock"></span>
   </header>
 
+  <section class="step" id="pinSection" hidden>
+    <div class="step-label">★ 常用車站</div>
+    <div id="pinChips"></div>
+  </section>
+
   <section class="step">
     <div class="step-label">1 · 揀線路</div>
     <div id="lineChips"></div>
@@ -144,20 +213,22 @@
     <div class="station-head">
       <span class="line-badge" id="lineBadge"></span>
       <span class="station-title" id="stnTitle"></span>
+      <button class="pin-btn" id="pinBtn" type="button" aria-pressed="false">☆ 收藏</button>
       <span id="xfer"></span>
     </div>
     <div class="meta-row">
-      <span id="dataTime"></span>
+      <span id="dataTime" role="status" aria-live="polite"></span>
       <button id="refreshBtn" type="button">🔄 更新</button>
     </div>
-    <div id="banner"></div>
-    <div id="error"></div>
+    <div id="banner" role="status" aria-live="polite"></div>
+    <div id="error" role="alert"></div>
+    <div id="xferPanel" hidden></div>
     <div class="dirs" id="dirs"></div>
   </section>
 
   <section class="about">
     <h2>港鐵下一班車 · 免安裝網頁版</h2>
-    <p>免費、免註冊、免安裝 App：揀線路 → 揀車站 → 即時睇到兩個方向嘅下一班車，連月台同到站時間。資料來自
+    <p>免費、免註冊、免安裝 App：揀線路 → 揀車站 → 即時睇到實時下一班車、月台、支線／馬場提示、深夜尾班提示同同站轉乘接駁。資料來自
     <a href="https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data" rel="noopener">data.gov.hk「MTR Next Train」開放數據</a>，每 30 秒自動更新，涵蓋全部 10 條港鐵線：
     機場快線、東涌線、屯馬線、將軍澳線、東鐵線、南港島線、荃灣線、港島線、觀塘線、迪士尼線。逐條線嘅車站目錄喺下面。</p>
     <div id="lineDir" class="linedir"></div>
@@ -178,25 +249,133 @@
   "use strict";
   const $ = s => document.querySelector(s);
   const REFRESH_SECS = 30;
+  const MAX_PINS = 6;
+  const PINS_STORAGE_KEY = "mtr-next-pins";
+  const LAST_STORAGE_KEY = "mtr-next-last";
   const API = "https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php";
-  const state = { line: null, sta: null, busy: false, left: REFRESH_SECS };
+
+  const {
+    formatHktClock,
+    normalizeScheduleResponse,
+    evaluateTransferFeasibility,
+  } = window.MTRSchedule;
+
+  const state = {
+    line: null,
+    sta: null,
+    busy: false,
+    left: REFRESH_SECS,
+    renderedKey: null,
+    currentNorm: null,
+    pins: [],
+    xferOpen: false,
+    xferArrivalMin: 0,
+    xferNorms: {},
+    xferLoading: false,
+  };
+
+  let activeCtrl = null;
+  let reqSeq = 0;
+  let xferCtrl = null;
+  let xferReqSeq = 0;
 
   const lineByCode = Object.fromEntries(MTR_LINES.map(l => [l.code, l]));
-  const stationByCode = {}; // code -> {lineCode, st} first occurrence per line
-  for (const [lc, arr] of Object.entries(MTR_STATIONS)) for (const st of arr) (stationByCode[lc] ||= {})[st.c] = st;
-
-  function fmtClock(d) {
-    return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, "0")).join(":");
+  const stationByCode = {};
+  for (const [lc, arr] of Object.entries(MTR_STATIONS)) {
+    for (const st of arr) (stationByCode[lc] ||= {})[st.c] = st;
   }
-  function hhmm(s) { return s ? s.slice(11, 16) : ""; }
 
-  function destName(code) {
-    const n = MTR_NAMES[code];
-    return n ? n.tc : code;
+  function esc(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
-  function destNameEn(code) {
-    const n = MTR_NAMES[code];
-    return n ? n.en : "";
+
+  function updateClock() {
+    const hkt = formatHktClock(Date.now());
+    $("#clock").textContent = hkt ? `${hkt} HKT` : "";
+  }
+
+  /* ---------- pins (favorite commute stations) ---------- */
+  function loadPins() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PINS_STORAGE_KEY) || "[]");
+      if (!Array.isArray(raw)) return [];
+      const valid = [];
+      const seen = new Set();
+      for (const item of raw) {
+        if (!item || typeof item !== "object") continue;
+        const line = String(item.line || "").trim().toUpperCase();
+        const sta = String(item.sta || "").trim().toUpperCase();
+        const k = `${line}-${sta}`;
+        if (stationByCode[line]?.[sta] && !seen.has(k)) {
+          seen.add(k);
+          valid.push({ line, sta });
+        }
+      }
+      return valid.slice(0, MAX_PINS);
+    } catch {
+      return [];
+    }
+  }
+
+  function savePins() {
+    try {
+      localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(state.pins));
+    } catch {}
+  }
+
+  function isPinned(line, sta) {
+    return state.pins.some(p => p.line === line && p.sta === sta);
+  }
+
+  function togglePin() {
+    if (!state.line || !state.sta) return;
+    if (isPinned(state.line, state.sta)) {
+      state.pins = state.pins.filter(p => !(p.line === state.line && p.sta === state.sta));
+    } else {
+      state.pins = [{ line: state.line, sta: state.sta }, ...state.pins].slice(0, MAX_PINS);
+    }
+    savePins();
+    renderPins();
+    renderPinButton();
+  }
+
+  function renderPinButton() {
+    const btn = $("#pinBtn");
+    if (!state.line || !state.sta) return;
+    const pinned = isPinned(state.line, state.sta);
+    btn.setAttribute("aria-pressed", String(pinned));
+    btn.textContent = pinned ? "★ 已收藏" : "☆ 收藏";
+  }
+
+  function renderPins() {
+    const sec = $("#pinSection");
+    const box = $("#pinChips");
+    if (!state.pins.length) {
+      sec.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    sec.hidden = false;
+    box.innerHTML = "";
+    for (const p of state.pins) {
+      const l = lineByCode[p.line];
+      const s = stationByCode[p.line]?.[p.sta];
+      if (!l || !s) continue;
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.type = "button";
+      b.dataset.pin = `${p.line}-${p.sta}`;
+      const active = state.line === p.line && state.sta === p.sta;
+      b.setAttribute("aria-pressed", String(active));
+      b.innerHTML = `<span class="dot" style="background:${esc(l.color)}"></span>${esc(s.tc)}<small>${esc(l.tc)}</small>`;
+      b.onclick = () => selectLine(p.line, p.sta);
+      box.appendChild(b);
+    }
   }
 
   /* ---------- rendering ---------- */
@@ -205,190 +384,538 @@
     box.innerHTML = "";
     for (const l of MTR_LINES) {
       const b = document.createElement("button");
-      b.className = "chip"; b.type = "button";
+      b.className = "chip";
+      b.type = "button";
+      b.dataset.line = l.code;
       b.setAttribute("aria-pressed", String(state.line === l.code));
-      b.innerHTML = `<span class="dot" style="background:${l.color}"></span>${l.tc}`;
-      b.onclick = () => selectLine(l.code);
+      b.innerHTML = `<span class="dot" style="background:${esc(l.color)}"></span>${esc(l.tc)}`;
+      b.onclick = () => selectLine(l.code, false);
       box.appendChild(b);
     }
   }
 
   function renderStations() {
     const sec = $("#stepStation"), grid = $("#stationGrid");
-    if (!state.line) { sec.hidden = true; return; }
+    if (!state.line || !MTR_STATIONS[state.line]) { sec.hidden = true; return; }
     sec.hidden = false;
     grid.innerHTML = "";
     for (const st of MTR_STATIONS[state.line]) {
       const b = document.createElement("button");
-      b.className = "stn"; b.type = "button";
+      b.className = "stn";
+      b.type = "button";
+      b.dataset.sta = st.c;
       b.setAttribute("aria-pressed", String(state.sta === st.c));
-      b.innerHTML = `<div class="tc">${st.tc}</div><div class="en">${st.en}</div>`;
+      b.innerHTML = `<div class="tc">${esc(st.tc)}</div><div class="en">${esc(st.en)}</div>`;
       b.onclick = () => selectStation(st.c);
       grid.appendChild(b);
     }
   }
 
+  function getInterchanges(line, sta) {
+    return (typeof MTR_INTERCHANGES !== "undefined" && MTR_INTERCHANGES[`${line}-${sta}`]) || [];
+  }
+
   function renderHeader() {
     const l = lineByCode[state.line], s = stationByCode[state.line]?.[state.sta];
+    if (!l || !s) return;
     $("#lineBadge").textContent = l.tc;
     $("#lineBadge").style.background = l.color;
-    $("#stnTitle").innerHTML = `${s.tc}<span class="en">${s.en}</span>`;
-    const others = MTR_LINES.filter(x => x.code !== state.line && stationByCode[x.code]?.[state.sta]);
+    $("#stnTitle").innerHTML = `${esc(s.tc)}<span class="en">${esc(s.en)}</span>`;
+    renderPinButton();
+
+    const xfers = getInterchanges(state.line, state.sta);
     const xf = $("#xfer");
     xf.innerHTML = "";
-    for (const o of others) {
+    for (const x of xfers) {
+      const targetLine = lineByCode[x.line];
+      const targetSta = stationByCode[x.line]?.[x.sta];
+      if (!targetLine || !targetSta) continue;
       const b = document.createElement("button");
-      b.className = "xfer-chip"; b.type = "button";
-      b.textContent = `↔ 轉乘 ${o.tc}`;
-      b.onclick = () => selectLine(o.code);
+      b.className = "xfer-chip";
+      b.type = "button";
+      b.dataset.xferLine = x.line;
+      b.dataset.xferSta = x.sta;
+      b.textContent = x.crossStation
+        ? `↔ 轉乘 ${targetLine.tc}（${targetSta.tc}）`
+        : `↔ 轉乘 ${targetLine.tc}`;
+      b.onclick = () => selectLine(x.line, x.sta);
       xf.appendChild(b);
+    }
+
+    if (xfers.length > 0) {
+      const peekBtn = document.createElement("button");
+      peekBtn.className = "xfer-chip";
+      peekBtn.id = "xferPeekBtn";
+      peekBtn.type = "button";
+      peekBtn.setAttribute("aria-expanded", String(state.xferOpen));
+      peekBtn.textContent = "⏱ 轉乘對比";
+      peekBtn.onclick = () => toggleXferPanel();
+      xf.appendChild(peekBtn);
     }
   }
 
   function trainRow(t, color) {
-    const n = parseInt(t.ttnt, 10);
-    const valid = t.valid === "Y";
-    const dest = destName(t.dest), destEn = destNameEn(t.dest);
-    const ttntHtml = Number.isFinite(n)
-      ? (n === 0
-          ? `<div class="ttnt urgent">到站</div>`
-          : `<div class="ttnt" style="color:${color}">${n}<small>分鐘後</small></div>`)
-      : `<div class="ttnt" style="color:${color}">—</div>`;
-    const first = t.seq === "1" ? " · 下一班" : "";
-    return `<div class="train${valid ? "" : " invalid"}">
+    let ttntHtml;
+    if (t.ttntMin !== null) {
+      if (t.urgent) {
+        const urgentWord = t.timeType === "D" ? "即將開出" : "到站";
+        ttntHtml = `<div class="ttnt urgent">${esc(urgentWord)}</div>`;
+      } else {
+        ttntHtml = `<div class="ttnt" style="color:${esc(color)}">${t.ttntMin}<small>分鐘後</small></div>`;
+      }
+    } else {
+      ttntHtml = `<div class="ttnt" style="color:${esc(color)}">—</div>`;
+    }
+
+    const tags = [];
+    if (t.viaRacecourse) tags.push(`<span class="tag tag-rac">經馬場</span>`);
+    if (t.isShortTurn) tags.push(`<span class="tag tag-short">短途</span>`);
+    else if (t.isBranchTerminus) tags.push(`<span class="tag tag-branch">支線</span>`);
+
+    const subParts = [];
+    if (t.hhmm) subParts.push(`${esc(t.hhmm)} ${esc(t.timeLabel)}`);
+    if (t.isFirstValid) subParts.push("下一班");
+    if (!t.valid) subParts.push("此班次資料暫停");
+    const subText = subParts.length ? subParts.join(" · ") : "時間待定";
+
+    const platText = t.plat ? `月台 ${esc(t.plat)}` : "月台 —";
+
+    return `<div class="train${t.valid ? "" : " invalid"}">
       ${ttntHtml}
       <div class="t-main">
-        <div class="t-dest">往 ${dest}<span class="en">${destEn}</span></div>
-        <div class="t-sub">${hhmm(t.time)} 到站${first}${valid ? "" : " · 此班次資料暫停"}</div>
+        <div class="t-dest">往 ${esc(t.destTc)}${t.destEn ? `<span class="en">${esc(t.destEn)}</span>` : ""}${tags.join("")}</div>
+        <div class="t-sub">${subText}</div>
       </div>
-      <span class="plat">月台 ${t.plat}</span>
+      <span class="plat">${platText}</span>
     </div>`;
   }
 
-  function renderTrains(node) {
+  function renderSingleStatusCard(text) {
+    $("#dirs").innerHTML = `<div class="dir-card full-span"><div class="empty">${esc(text)}</div></div>`;
+  }
+
+  function renderNormalizedSchedule(norm) {
     const box = $("#dirs");
+    box.classList.remove("is-stale");
+    setAlerts(norm.alerts || []);
+
+    const timeEl = $("#dataTime");
+    timeEl.textContent = `資料時間 ${norm.dataTime || "—"}`;
+    timeEl.classList.toggle("stale", Boolean(norm.isStale));
+
+    if (norm.kind === "api_error" || norm.kind === "malformed") {
+      setError(norm.errorMessage || "班次資料異常，請稍候再試。");
+      renderSingleStatusCard("暫無實時班次資料");
+      return;
+    }
+
+    setError("");
+    if (norm.kind === "suspended" || norm.kind === "no_data" || !norm.directions.length) {
+      renderSingleStatusCard(norm.emptyText || "暫無實時班次資料");
+      return;
+    }
+
     box.innerHTML = "";
-    const defs = [
-      { key: "UP", arrow: "▲", term: MTR_TERMINI[state.line]?.UP },
-      { key: "DOWN", arrow: "▼", term: MTR_TERMINI[state.line]?.DOWN },
-    ];
-    let any = false;
-    for (const d of defs) {
-      const trains = (node?.[d.key] || []).slice()
-        .sort((a, b) => String(a.time).localeCompare(String(b.time)));
-      any = any || trains.length > 0;
-      const dests = [...new Set(trains.map(t => t.dest))];
-      const sameAsTerm = d.term && dests.length === 1 && dests[0] === d.term.c;
-      const destLine = !dests.length || sameAsTerm ? ""
-        : dests.map(destName).join("／") + (d.term ? `（總站 ${destName(d.term.c)}）` : "");
+    const singleDir = norm.directions.length === 1;
+    const lineColor = lineByCode[norm.line]?.color || "#007D80";
+
+    for (const d of norm.directions) {
       const card = document.createElement("div");
-      card.className = "dir-card";
+      card.className = `dir-card${singleDir ? " full-span" : ""}`;
+      card.dataset.dir = d.key;
       card.innerHTML = `
         <div class="dir-head">
-          <div class="dir-title"><span class="dir-arrow">${d.arrow}</span>往 ${d.term ? d.term.tc : d.key}</div>
-          ${destLine ? `<div class="dir-dests">${destLine}</div>` : ""}
+          <div class="dir-title"><span class="dir-arrow">${esc(d.arrow)}</span>${esc(d.titleTc)}</div>
+          ${d.subtitleTc ? `<div class="dir-dests">${esc(d.subtitleTc)}</div>` : ""}
+          ${d.lastTrainNotice ? `<div class="last-train-note">🌙 ${esc(d.lastTrainNotice)}</div>` : ""}
         </div>`;
-      if (trains.length === 0) {
-        card.insertAdjacentHTML("beforeend", `<div class="empty">暫無班次資料（可能已收車）</div>`);
+      if (!d.trains.length) {
+        card.insertAdjacentHTML("beforeend", `<div class="empty">${esc(d.emptyText || "此方向暫無實時班次")}</div>`);
       } else {
-        for (const t of trains) card.insertAdjacentHTML("beforeend", trainRow(t, lineByCode[state.line].color));
+        for (const t of d.trains) {
+          card.insertAdjacentHTML("beforeend", trainRow(t, lineColor));
+        }
       }
       box.appendChild(card);
     }
-    return any;
   }
 
-  function setBanner(msg, url) {
+  function setAlerts(alerts) {
     const b = $("#banner");
-    if (!msg) { b.style.display = "none"; b.innerHTML = ""; return; }
+    if (!alerts || !alerts.length) {
+      b.style.display = "none";
+      b.innerHTML = "";
+      return;
+    }
     b.style.display = "block";
-    b.innerHTML = url ? `⚠️ ${msg} <a href="${url}" target="_blank" rel="noopener">詳情</a>` : `⚠️ ${msg}`;
+    b.innerHTML = alerts
+      .map(a => {
+        const link = a.url
+          ? ` <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">詳情</a>`
+          : "";
+        return `<div class="banner-item" data-alert-code="${esc(a.code)}">⚠️ ${esc(a.text)}${link}</div>`;
+      })
+      .join("");
   }
+
   function setError(msg) {
     const e = $("#error");
-    if (!msg) { e.style.display = "none"; return; }
-    e.style.display = "block"; e.textContent = msg;
+    if (!msg) {
+      e.style.display = "none";
+      e.textContent = "";
+      return;
+    }
+    e.style.display = "block";
+    e.textContent = msg;
   }
 
-  /* ---------- data ---------- */
-  async function load() {
-    if (!state.line || !state.sta || state.busy) return;
-    state.busy = true;
-    $("#refreshBtn").disabled = true;
-    setError(""); setBanner("");
+  /* ---------- interchange transfer feasibility ---------- */
+  function toggleXferPanel() {
+    state.xferOpen = !state.xferOpen;
+    const btn = $("#xferPeekBtn");
+    if (btn) btn.setAttribute("aria-expanded", String(state.xferOpen));
+    if (!state.xferOpen) {
+      if (xferCtrl) xferCtrl.abort();
+      $("#xferPanel").hidden = true;
+      return;
+    }
+    state.xferArrivalMin = 0;
+    loadXferSchedules();
+  }
+
+  function collectIncomingOptions() {
+    const opts = [{ label: "現時同站步行", min: 0 }];
+    if (!state.currentNorm || state.currentNorm.kind !== "ok") return opts;
+    const seen = new Set([0]);
+    for (const d of state.currentNorm.directions || []) {
+      const next = (d.trains || []).find(t => t.valid && t.ttntMin !== null && t.ttntMin > 0);
+      if (next && !seen.has(next.ttntMin)) {
+        seen.add(next.ttntMin);
+        opts.push({
+          label: `${next.ttntMin} 分鐘後抵站（${d.arrow}往${next.destTc}）`,
+          min: next.ttntMin,
+        });
+      }
+    }
+    return opts;
+  }
+
+  function renderXferPanel() {
+    const panel = $("#xferPanel");
+    const xfers = getInterchanges(state.line, state.sta);
+    if (!state.xferOpen || !xfers.length) {
+      panel.hidden = true;
+      panel.innerHTML = "";
+      return;
+    }
+    panel.hidden = false;
+
+    const incomingOpts = collectIncomingOptions();
+    if (!incomingOpts.some(o => o.min === state.xferArrivalMin)) {
+      state.xferArrivalMin = 0;
+    }
+
+    const basesHtml = incomingOpts
+      .map(
+        o =>
+          `<button type="button" class="xfer-base" data-arrival-min="${o.min}" aria-pressed="${
+            state.xferArrivalMin === o.min
+          }">${esc(o.label)}</button>`
+      )
+      .join("");
+
+    let bodyHtml = "";
+    if (state.xferLoading && !Object.keys(state.xferNorms).length) {
+      bodyHtml = `<div class="empty">正在讀取轉乘線實時班次…</div>`;
+    } else {
+      for (const x of xfers) {
+        const tl = lineByCode[x.line];
+        const ts = stationByCode[x.line]?.[x.sta];
+        if (!tl || !ts) continue;
+        const norm = state.xferNorms[`${x.line}-${x.sta}`];
+        const ev = evaluateTransferFeasibility(norm, {
+          walkMin: x.walkMin,
+          arrivalMin: state.xferArrivalMin,
+        });
+        const walkDesc = x.crossStation
+          ? `行人隧道往${ts.tc}站 · 步行約 ${x.walkMin} 分鐘`
+          : `同站轉乘 · 步行約 ${x.walkMin} 分鐘`;
+
+        let rowsHtml = "";
+        if (ev.state !== "ok") {
+          rowsHtml = `<div class="xfer-detail">${esc(ev.alertText)}</div>`;
+        } else {
+          if (ev.alertText) {
+            rowsHtml += `<div class="xfer-detail">⚠️ ${esc(ev.alertText)}</div>`;
+          }
+          for (const dr of ev.directions) {
+            const lastTag = dr.isLastCatchable ? ` · ⚠️ 深夜尾班接駁` : "";
+            rowsHtml += `<div class="xfer-row" data-xfer-dir="${esc(x.line)}-${esc(dr.key)}">
+              <div class="xfer-dir">${esc(dr.arrow)} ${esc(dr.titleTc)}<span class="verdict ${esc(dr.status)}">${esc(dr.verdictTc)}</span></div>
+              <div class="xfer-detail">${esc(dr.detailTc)}${esc(lastTag)}</div>
+            </div>`;
+          }
+        }
+
+        bodyHtml += `<div class="xfer-group" data-xfer-group="${esc(x.line)}-${esc(x.sta)}">
+          <div class="xfer-line-head">
+            <span class="line-badge" style="background:${esc(tl.color)}">${esc(tl.tc)}</span>
+            <span class="xfer-walk">${esc(walkDesc)}</span>
+          </div>
+          ${rowsHtml}
+        </div>`;
+      }
+    }
+
+    panel.innerHTML = `
+      <div class="xfer-panel-top">
+        <span class="xfer-panel-title">⏱ 轉乘接駁評估</span>
+        <div class="xfer-bases">${basesHtml}</div>
+      </div>
+      ${bodyHtml}`;
+
+    for (const btn of panel.querySelectorAll(".xfer-base")) {
+      btn.onclick = () => {
+        state.xferArrivalMin = Number(btn.dataset.arrivalMin) || 0;
+        renderXferPanel();
+      };
+    }
+  }
+
+  async function loadXferSchedules() {
+    const xfers = getInterchanges(state.line, state.sta);
+    if (!state.xferOpen || !xfers.length) return;
+    if (xferCtrl) xferCtrl.abort();
     const ctrl = new AbortController();
+    xferCtrl = ctrl;
+    const seq = ++xferReqSeq;
+    state.xferLoading = true;
+    renderXferPanel();
+
     const to = setTimeout(() => ctrl.abort(), 12000);
     try {
-      const res = await fetch(`${API}?line=${state.line}&sta=${state.sta}&lang=TC`, { cache: "no-store", signal: ctrl.signal });
+      const results = await Promise.all(
+        xfers.map(async x => {
+          const key = `${x.line}-${x.sta}`;
+          try {
+            const res = await fetch(`${API}?line=${encodeURIComponent(x.line)}&sta=${encodeURIComponent(x.sta)}&lang=TC`, {
+              cache: "no-store",
+              signal: ctrl.signal,
+            });
+            if (!res.ok) {
+              return [key, { kind: "api_error", errorMessage: `轉乘線暫時無法讀取（HTTP ${res.status}）` }];
+            }
+            const j = await res.json();
+            return [key, normalizeScheduleResponse(j, { line: x.line, sta: x.sta, nowMs: Date.now() })];
+          } catch (e) {
+            if (e && e.name === "AbortError") throw e;
+            return [key, { kind: "api_error", errorMessage: "轉乘線連線失敗" }];
+          }
+        })
+      );
       clearTimeout(to);
-      if (res.status === 429) { setError("查詢太頻繁（API 限流），請稍候再試。"); return; }
-      if (!res.ok) { setError(`API 錯誤（HTTP ${res.status}）`); return; }
-      const j = await res.json();
-      if (j.isdelay === "Y") setBanner("此線服務受阻，班次或受影響。");
-      if (j.status === 0) {
-        setBanner(j.message || "特別列車服務安排中。", j.url);
-        $("#dataTime").textContent = `資料時間 ${j.curr_time || "—"}`;
-        $("#dirs").innerHTML = `<div class="dir-card"><div class="empty">暫無班次資料</div></div>`;
-        return;
-      }
-      const node = j.data && j.data[`${state.line}-${state.sta}`];
-      const noData = !node || (!node.UP && !node.DOWN) || node.curr_time === "-";
-      if (noData) {
-        $("#dirs").innerHTML = `<div class="dir-card"><div class="empty">暫無班次資料</div></div>`;
-      } else {
-        renderTrains(node);
-      }
-      $("#dataTime").textContent = `資料時間 ${node?.curr_time || j.curr_time || "—"}`;
+      if (seq !== xferReqSeq) return;
+      state.xferNorms = Object.fromEntries(results);
+      state.xferLoading = false;
+      renderXferPanel();
     } catch (err) {
       clearTimeout(to);
-      setError(err.name === "AbortError" ? "連線逾時，請再試。" : "連線失敗，請檢查網絡。");
-    } finally {
-      state.busy = false;
-      $("#refreshBtn").disabled = false;
-      state.left = REFRESH_SECS;
+      if (seq !== xferReqSeq) return;
+      state.xferLoading = false;
+      if (err && err.name === "AbortError" && ctrl.signal.aborted && xferCtrl !== ctrl) return;
+      renderXferPanel();
     }
   }
 
-  /* ---------- selection ---------- */
-  function selectLine(code, keepSta = false) {
-    state.line = code;
-    if (!keepSta || !stationByCode[code]?.[state.sta]) {
-      state.sta = null;
+  /* ---------- primary schedule fetch ---------- */
+  async function load() {
+    if (!state.line || !state.sta) return;
+    const reqLine = state.line;
+    const reqSta = state.sta;
+    const reqKey = `${reqLine}-${reqSta}`;
+
+    if (activeCtrl) activeCtrl.abort();
+    const ctrl = new AbortController();
+    activeCtrl = ctrl;
+    const mySeq = ++reqSeq;
+
+    state.busy = true;
+    $("#refreshBtn").disabled = true;
+    $("#refreshBtn").textContent = "🔄 更新中…";
+    setError("");
+
+    const to = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch(
+        `${API}?line=${encodeURIComponent(reqLine)}&sta=${encodeURIComponent(reqSta)}&lang=TC`,
+        { cache: "no-store", signal: ctrl.signal }
+      );
+      clearTimeout(to);
+      if (mySeq !== reqSeq) return;
+
+      if (res.status === 429) {
+        handleLoadFailure(reqKey, "查詢太頻繁（API 限流），請稍候再試。");
+        return;
+      }
+      if (!res.ok) {
+        handleLoadFailure(reqKey, `API 錯誤（HTTP ${res.status}）`);
+        return;
+      }
+
+      const j = await res.json();
+      if (mySeq !== reqSeq) return;
+
+      const norm = normalizeScheduleResponse(j, {
+        line: reqLine,
+        sta: reqSta,
+        nowMs: Date.now(),
+      });
+      state.currentNorm = norm;
+      state.renderedKey = reqKey;
+      renderNormalizedSchedule(norm);
+
+      if (state.xferOpen && getInterchanges(reqLine, reqSta).length > 0) {
+        if (!state.xferLoading && Object.keys(state.xferNorms).length > 0) {
+          renderXferPanel();
+        } else if (!state.xferLoading) {
+          loadXferSchedules();
+        }
+      }
+    } catch (err) {
+      clearTimeout(to);
+      if (mySeq !== reqSeq) return;
+      const isTimeout = err && err.name === "AbortError";
+      handleLoadFailure(reqKey, isTimeout ? "連線逾時，請再試。" : "連線失敗，請檢查網絡。");
+    } finally {
+      if (mySeq === reqSeq) {
+        state.busy = false;
+        state.left = REFRESH_SECS;
+        $("#refreshBtn").disabled = false;
+        $("#refreshBtn").textContent = `🔄 更新（${state.left}s）`;
+      }
+    }
+  }
+
+  function handleLoadFailure(reqKey, message) {
+    setError(message);
+    if (state.renderedKey === reqKey) {
+      $("#dirs").classList.add("is-stale");
+      const dt = $("#dataTime");
+      if (!dt.textContent.includes("顯示舊資料")) {
+        dt.textContent = `${dt.textContent || "資料時間 —"}（更新失敗，顯示舊資料）`;
+      }
+      dt.classList.add("stale");
+    } else {
+      setAlerts([]);
+      $("#dataTime").textContent = "資料時間 —";
+      $("#dataTime").classList.remove("stale");
+      renderSingleStatusCard("暫無實時班次資料");
+    }
+  }
+
+  /* ---------- selection & URL state ---------- */
+  function selectLine(code, keepOrTargetSta = false) {
+    const cleanLine = String(code || "").trim().toUpperCase();
+    if (!lineByCode[cleanLine]) return;
+    state.line = cleanLine;
+
+    let nextSta = null;
+    if (typeof keepOrTargetSta === "string") {
+      const candidate = keepOrTargetSta.trim().toUpperCase();
+      if (stationByCode[cleanLine]?.[candidate]) nextSta = candidate;
+    } else if (keepOrTargetSta === true && stationByCode[cleanLine]?.[state.sta]) {
+      nextSta = state.sta;
+    }
+
+    state.sta = nextSta;
+    if (!state.sta) {
+      if (activeCtrl) activeCtrl.abort();
+      if (xferCtrl) xferCtrl.abort();
+      reqSeq += 1;
+      state.busy = false;
+      state.xferOpen = false;
       $("#result").hidden = true;
     }
-    syncUrl(); save();
-    renderLines(); renderStations();
+    syncUrl();
+    save();
+    renderPins();
+    renderLines();
+    renderStations();
     if (state.sta) showStation();
   }
+
   function selectStation(code) {
-    state.sta = code;
-    syncUrl(); save();
+    const cleanSta = String(code || "").trim().toUpperCase();
+    if (!state.line || !stationByCode[state.line]?.[cleanSta]) return;
+    state.sta = cleanSta;
+    syncUrl();
+    save();
+    renderPins();
     renderStations();
     showStation();
   }
+
   function showStation() {
     if (!state.line || !state.sta) return;
+    if (xferCtrl) xferCtrl.abort();
+    xferReqSeq += 1;
+    state.currentNorm = null;
+    state.xferNorms = {};
+    const hasXfer = getInterchanges(state.line, state.sta).length > 0;
+    if (!hasXfer) {
+      state.xferOpen = false;
+      state.xferLoading = false;
+    } else if (state.xferOpen) {
+      state.xferLoading = true;
+    }
     $("#result").hidden = false;
+    $("#dataTime").textContent = "資料時間 —";
+    $("#dataTime").classList.remove("stale");
+    setAlerts([]);
+    setError("");
     renderHeader();
-    $("#dirs").innerHTML = `<div class="dir-card"><div class="empty">載入中…</div></div>`;
+    renderXferPanel();
+    renderSingleStatusCard("載入中…");
     load();
+    if (state.xferOpen && hasXfer) {
+      loadXferSchedules();
+    }
   }
+
   function syncUrl() {
     const h = state.line ? `#line=${state.line}${state.sta ? `&sta=${state.sta}` : ""}` : "";
-    history.replaceState(null, "", h || location.pathname);
+    const base = `${location.pathname}${location.search}`;
+    history.replaceState(null, "", h ? `${base}${h}` : base);
   }
+
   function save() {
-    try { localStorage.setItem("mtr-next-last", JSON.stringify({ line: state.line, sta: state.sta })); } catch {}
+    try {
+      localStorage.setItem(LAST_STORAGE_KEY, JSON.stringify({ line: state.line, sta: state.sta }));
+    } catch {}
   }
-  function restore() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    let line = p.get("line"), sta = p.get("sta");
-    if (!line) {
-      try { ({ line, sta } = JSON.parse(localStorage.getItem("mtr-next-last") || "{}")); } catch {}
+
+  function restore(fromHashChange = false) {
+    const rawHash = location.hash.slice(1);
+    const p = new URLSearchParams(rawHash);
+    let line = p.get("line");
+    let sta = p.get("sta");
+
+    state.line = null;
+    state.sta = null;
+
+    if (!rawHash && !fromHashChange) {
+      try {
+        ({ line, sta } = JSON.parse(localStorage.getItem(LAST_STORAGE_KEY) || "{}"));
+      } catch {}
     }
-    if (line && lineByCode[line]) {
-      state.line = line;
-      if (sta && stationByCode[line]?.[sta]) state.sta = sta;
+
+    const cleanLine = String(line || "").trim().toUpperCase();
+    const cleanSta = String(sta || "").trim().toUpperCase();
+    if (cleanLine && lineByCode[cleanLine]) {
+      state.line = cleanLine;
+      if (cleanSta && stationByCode[cleanLine]?.[cleanSta]) {
+        state.sta = cleanSta;
+      }
     }
   }
 
@@ -398,32 +925,54 @@
     if (!box) return;
     for (const l of MTR_LINES) {
       const d = document.createElement("details");
-      const sts = (MTR_STATIONS[l.code] || []).map(s => `${s.tc} ${s.en}`).join("、");
-      d.innerHTML = `<summary>${l.tc} ${l.en}</summary><p>${sts}</p>`;
+      const sts = (MTR_STATIONS[l.code] || []).map(s => `${esc(s.tc)} ${esc(s.en)}`).join("、");
+      d.innerHTML = `<summary>${esc(l.tc)} ${esc(l.en)}</summary><p>${sts}</p>`;
       box.appendChild(d);
     }
   }
 
-  /* ---------- timers ---------- */
+  /* ---------- timers & listeners ---------- */
   setInterval(() => {
-    $("#clock").textContent = fmtClock(new Date());
+    updateClock();
     if (!state.line || !state.sta || state.busy || document.hidden) return;
     state.left -= 1;
     $("#refreshBtn").textContent = `🔄 更新（${state.left}s）`;
     if (state.left <= 0) load();
   }, 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && state.sta) load(); });
-  window.addEventListener("hashchange", () => {
-    const prev = `${state.line}-${state.sta}`;
-    restore();
-    if (`${state.line}-${state.sta}` === prev) return;
-    renderLines(); renderStations();
-    if (state.sta) showStation(); else $("#result").hidden = true;
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.line && state.sta && !state.busy && state.left <= 25) {
+      load();
+    }
   });
+
+  window.addEventListener("hashchange", () => {
+    const prev = `${state.line || ""}-${state.sta || ""}`;
+    restore(true);
+    if (`${state.line || ""}-${state.sta || ""}` === prev) return;
+    renderPins();
+    renderLines();
+    renderStations();
+    if (state.sta) {
+      showStation();
+    } else {
+      if (activeCtrl) activeCtrl.abort();
+      if (xferCtrl) xferCtrl.abort();
+      reqSeq += 1;
+      state.busy = false;
+      state.xferOpen = false;
+      $("#result").hidden = true;
+    }
+  });
+
   $("#refreshBtn").onclick = () => load();
+  $("#pinBtn").onclick = () => togglePin();
 
   /* ---------- init ---------- */
-  restore();
+  updateClock();
+  state.pins = loadPins();
+  restore(false);
+  renderPins();
   renderLines();
   renderStations();
   renderDirectory();
