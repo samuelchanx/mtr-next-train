@@ -633,12 +633,321 @@
     };
   }
 
+  const MAX_PINS = 8;
+  const VALID_DIRS = new Set(["UP", "DOWN"]);
+
+  function resolveData(dataOverride) {
+    return dataOverride || defaultData || {};
+  }
+
+  function hasValidLine(line, data) {
+    const lines = data.MTR_LINES || [];
+    if (lines.length > 0) {
+      return lines.some(l => l && l.code === line);
+    }
+    return Boolean(data.MTR_STATIONS && data.MTR_STATIONS[line]);
+  }
+
+  function hasValidStation(line, sta, data) {
+    if (!line || !sta) return false;
+    const list = data.MTR_STATIONS && data.MTR_STATIONS[line];
+    if (!Array.isArray(list)) return false;
+    return list.some(s => s && s.c === sta);
+  }
+
+  function getStationDirs(line, sta, opts) {
+    const data = resolveData(opts && opts.data ? opts.data : opts);
+    const cleanLine = String(line || "").trim().toUpperCase();
+    const cleanSta = String(sta || "").trim().toUpperCase();
+    const meta = data.MTR_STATION_META && data.MTR_STATION_META[`${cleanLine}-${cleanSta}`];
+    if (meta && Array.isArray(meta.dirs) && meta.dirs.length > 0) {
+      return meta.dirs.slice();
+    }
+    return ["UP", "DOWN"];
+  }
+
+  function validateDirection(line, sta, rawDir, opts) {
+    const data = resolveData(opts && opts.data ? opts.data : opts);
+    const cleanLine = String(line || "").trim().toUpperCase();
+    const cleanSta = String(sta || "").trim().toUpperCase();
+    if (!hasValidStation(cleanLine, cleanSta, data)) return null;
+    if (rawDir === null || rawDir === undefined) return null;
+    const cleanDir = String(rawDir).trim().toUpperCase();
+    if (!VALID_DIRS.has(cleanDir)) return null;
+    const dirs = getStationDirs(cleanLine, cleanSta, data);
+    return dirs.includes(cleanDir) ? cleanDir : null;
+  }
+
+  function getDirectionLabel(line, sta, dir, opts) {
+    const data = resolveData(opts && opts.data ? opts.data : opts);
+    const cleanLine = String(line || "").trim().toUpperCase();
+    const cleanSta = String(sta || "").trim().toUpperCase();
+    const validDir = validateDirection(cleanLine, cleanSta, dir, { data });
+    if (!validDir) return null;
+    const arrow = validDir === "UP" ? "▲" : "▼";
+    const meta = data.MTR_STATION_META && data.MTR_STATION_META[`${cleanLine}-${cleanSta}`];
+    const fallbackTerm = data.MTR_TERMINI && data.MTR_TERMINI[cleanLine] && data.MTR_TERMINI[cleanLine][validDir];
+    const termini = meta && meta.termini && Array.isArray(meta.termini[validDir]) && meta.termini[validDir].length > 0
+      ? meta.termini[validDir]
+      : (fallbackTerm ? [fallbackTerm] : []);
+    const shortTc = termini.length > 0 ? termini.map(x => x.tc).join("／") : validDir;
+    const shortEn = termini.length > 0 ? termini.map(x => x.en).filter(Boolean).join(" / ") : validDir;
+    return {
+      key: validDir,
+      arrow,
+      shortTc,
+      shortEn,
+      tc: `往 ${shortTc}`,
+      en: `to ${shortEn}`,
+    };
+  }
+
+  function pinKey(item) {
+    if (!item || !item.line || !item.sta) return "";
+    return item.dir ? `${item.line}-${item.sta}-${item.dir}` : `${item.line}-${item.sta}`;
+  }
+
+  function normalizePinCandidate(item, data) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+    const line = String(item.line || "").trim().toUpperCase();
+    const sta = String(item.sta || "").trim().toUpperCase();
+    if (!hasValidStation(line, sta, data)) return null;
+    const dirs = getStationDirs(line, sta, data);
+    const validDir = dirs.length > 1 ? validateDirection(line, sta, item.dir, { data }) : null;
+    return { line, sta, dir: validDir };
+  }
+
+  function deserializePins(raw, opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    const maxPins = Number.isInteger(options.maxPins) && options.maxPins > 0 ? options.maxPins : MAX_PINS;
+
+    let parsed = raw;
+    if (typeof raw === "string") {
+      if (!raw.trim()) return [];
+      try {
+        parsed = JSON.parse(raw);
+      } catch (_e) {
+        return [];
+      }
+    }
+    if (!Array.isArray(parsed)) return [];
+
+    const valid = [];
+    const seen = new Set();
+    for (const item of parsed) {
+      const norm = normalizePinCandidate(item, data);
+      if (!norm) continue;
+      const k = pinKey(norm);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      valid.push(norm);
+      if (valid.length >= maxPins) break;
+    }
+    return valid;
+  }
+
+  function serializePins(pins, opts) {
+    return JSON.stringify(deserializePins(pins, opts));
+  }
+
+  function isPinnedItem(pins, target, opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    const norm = normalizePinCandidate(target, data);
+    if (!norm || !Array.isArray(pins)) return false;
+    const key = pinKey(norm);
+    return pins.some(p => pinKey(p) === key);
+  }
+
+  function togglePinItem(pins, target, opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    const maxPins = Number.isInteger(options.maxPins) && options.maxPins > 0 ? options.maxPins : MAX_PINS;
+    const current = deserializePins(pins, { data, maxPins });
+    const norm = normalizePinCandidate(target, data);
+    if (!norm) {
+      return { pins: current, pinned: false, item: null };
+    }
+    const key = pinKey(norm);
+    const exists = current.some(p => pinKey(p) === key);
+    if (exists) {
+      return {
+        pins: current.filter(p => pinKey(p) !== key),
+        pinned: false,
+        item: norm,
+      };
+    }
+    return {
+      pins: [norm, ...current].slice(0, maxPins),
+      pinned: true,
+      item: norm,
+    };
+  }
+
+  function removePinItem(pins, targetKey, opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    const maxPins = Number.isInteger(options.maxPins) && options.maxPins > 0 ? options.maxPins : MAX_PINS;
+    const cleanKey = String(targetKey || "").trim().toUpperCase();
+    const current = deserializePins(pins, { data, maxPins });
+    return current.filter(p => pinKey(p) !== cleanKey);
+  }
+
+  function deserializeLastUsed(raw, opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    let parsed = raw;
+    if (typeof raw === "string") {
+      if (!raw.trim()) return null;
+      try {
+        parsed = JSON.parse(raw);
+      } catch (_e) {
+        return null;
+      }
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+    const line = String(parsed.line || "").trim().toUpperCase();
+    if (!line || !hasValidLine(line, data)) return null;
+    const rawSta = String(parsed.sta || "").trim().toUpperCase();
+    const sta = rawSta && hasValidStation(line, rawSta, data) ? rawSta : null;
+    const dir = sta ? validateDirection(line, sta, parsed.dir, { data }) : null;
+    return { line, sta, dir };
+  }
+
+  function serializeLastUsed(selection, opts) {
+    const norm = deserializeLastUsed(selection, opts);
+    if (!norm) return JSON.stringify({ line: null, sta: null, dir: null });
+    return JSON.stringify(norm);
+  }
+
+  function parseHashState(rawHash, opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    const stripped = typeof rawHash === "string"
+      ? (rawHash.startsWith("#") ? rawHash.slice(1) : rawHash).trim()
+      : "";
+    if (!stripped) {
+      return { hasExplicitHash: false, line: null, sta: null, dir: null };
+    }
+    const params = new URLSearchParams(stripped);
+    const hasExplicitHash = params.has("line") || params.has("sta");
+    if (!hasExplicitHash) {
+      return { hasExplicitHash: false, line: null, sta: null, dir: null };
+    }
+    const rawLine = String(params.get("line") || "").trim().toUpperCase();
+    if (!rawLine || !hasValidLine(rawLine, data)) {
+      return { hasExplicitHash: true, line: null, sta: null, dir: null };
+    }
+    const rawSta = String(params.get("sta") || "").trim().toUpperCase();
+    const sta = rawSta && hasValidStation(rawLine, rawSta, data) ? rawSta : null;
+    const dir = sta ? validateDirection(rawLine, sta, params.get("dir"), { data }) : null;
+    return { hasExplicitHash: true, line: rawLine, sta, dir };
+  }
+
+  function buildHashState(selection, opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    if (!selection || !selection.line) return "";
+    const line = String(selection.line).trim().toUpperCase();
+    if (!hasValidLine(line, data)) return "";
+    const rawSta = selection.sta ? String(selection.sta).trim().toUpperCase() : "";
+    const sta = rawSta && hasValidStation(line, rawSta, data) ? rawSta : null;
+    if (!sta) return `#line=${line}`;
+    const dirs = getStationDirs(line, sta, data);
+    const dir = dirs.length > 1 ? validateDirection(line, sta, selection.dir, { data }) : null;
+    return dir ? `#line=${line}&sta=${sta}&dir=${dir}` : `#line=${line}&sta=${sta}`;
+  }
+
+  function resolveInitialSelection(opts) {
+    const options = opts || {};
+    const data = resolveData(options.data);
+    const parsedHash = parseHashState(options.rawHash || "", { data });
+
+    if (options.fromHashChange) {
+      return {
+        line: parsedHash.line,
+        sta: parsedHash.sta,
+        dir: parsedHash.dir,
+        source: parsedHash.hasExplicitHash ? "hash" : "none",
+      };
+    }
+
+    if (parsedHash.hasExplicitHash) {
+      return {
+        line: parsedHash.line,
+        sta: parsedHash.sta,
+        dir: parsedHash.dir,
+        source: "hash",
+      };
+    }
+
+    const stored = deserializeLastUsed(options.storedLastRaw, { data });
+    if (stored) {
+      return {
+        line: stored.line,
+        sta: stored.sta,
+        dir: stored.dir,
+        source: "storage",
+      };
+    }
+
+    return { line: null, sta: null, dir: null, source: "none" };
+  }
+
+  function orderDirections(directions, preferredDir) {
+    if (!Array.isArray(directions)) return [];
+    const list = directions.slice();
+    if (!preferredDir || list.length <= 1) return list;
+    const idx = list.findIndex(d => d && d.key === preferredDir);
+    if (idx <= 0) return list;
+    const [preferred] = list.splice(idx, 1);
+    return [preferred, ...list];
+  }
+
+  function safeStorageGet(storage, key) {
+    try {
+      if (!storage || typeof storage.getItem !== "function") return null;
+      return storage.getItem(key);
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(storage, key, value) {
+    try {
+      if (!storage || typeof storage.setItem !== "function") return false;
+      storage.setItem(key, value);
+      return true;
+    } catch (_e) {
+      return false;
+    }
+  }
+
   return {
     HKT_OFFSET_MS,
+    MAX_PINS,
     parseHktTimestamp,
     formatHktClock,
     sanitizeAlertUrl,
     normalizeScheduleResponse,
     evaluateTransferFeasibility,
+    getStationDirs,
+    validateDirection,
+    getDirectionLabel,
+    pinKey,
+    deserializePins,
+    serializePins,
+    isPinnedItem,
+    togglePinItem,
+    removePinItem,
+    deserializeLastUsed,
+    serializeLastUsed,
+    parseHashState,
+    buildHashState,
+    resolveInitialSelection,
+    orderDirections,
+    safeStorageGet,
+    safeStorageSet,
   };
 });
