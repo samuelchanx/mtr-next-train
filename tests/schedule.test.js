@@ -3,11 +3,29 @@ const assert = require("node:assert/strict");
 
 const data = require("../data.js");
 const {
+  MAX_PINS,
   parseHktTimestamp,
   formatHktClock,
   sanitizeAlertUrl,
   normalizeScheduleResponse,
   evaluateTransferFeasibility,
+  getStationDirs,
+  validateDirection,
+  getDirectionLabel,
+  pinKey,
+  deserializePins,
+  serializePins,
+  isPinnedItem,
+  togglePinItem,
+  removePinItem,
+  deserializeLastUsed,
+  serializeLastUsed,
+  parseHashState,
+  buildHashState,
+  resolveInitialSelection,
+  orderDirections,
+  safeStorageGet,
+  safeStorageSet,
 } = require("../schedule.js");
 
 test("metadata: all 10 MTR lines, 121 station rows, 22 single-direction termini, branch co-termini, and interchanges", () => {
@@ -505,4 +523,239 @@ test("deterministic fuzz suite: 500 seeded hostile/mutated getSchedule.php paylo
     });
     assert.ok(["ok", "suspended", "no_data", "unavailable"].includes(xferEval.state));
   }
+});
+
+test("direction validation and labels: 2-dir stations, single-dir termini, branch termini, and invalid inputs", () => {
+  // Default-data calls (without explicit { data }, matching browser invocation)
+  assert.deepEqual(getStationDirs("TCL", "TSY"), ["UP", "DOWN"]);
+  assert.deepEqual(getStationDirs("TCL", "HOK"), ["UP"]);
+  assert.equal(validateDirection("TCL", "TSY", "DOWN"), "DOWN");
+
+  // 2-direction stations accept both UP and DOWN (case/whitespace insensitive)
+  assert.equal(validateDirection("TCL", "TSY", "up", { data }), "UP");
+  assert.equal(validateDirection("tcl", " tsy ", " DOWN ", { data }), "DOWN");
+  assert.equal(validateDirection("TML", "NAC", "DOWN", { data }), "DOWN");
+  assert.equal(validateDirection("TCL", "TSY", "LEFT", { data }), null);
+  assert.equal(validateDirection("TCL", "TSY", "", { data }), null);
+  assert.equal(validateDirection("TCL", "TSY", null, { data }), null);
+  assert.equal(validateDirection("BAD", "TSY", "UP", { data }), null);
+  assert.equal(validateDirection("TCL", "NOPE", "UP", { data }), null);
+
+  // Single-direction termini only validate their actual departing direction
+  assert.equal(validateDirection("TCL", "HOK", "UP", { data }), "UP");
+  assert.equal(validateDirection("TCL", "HOK", "DOWN", { data }), null);
+  assert.equal(validateDirection("EAL", "LOW", "DOWN", { data }), "DOWN");
+  assert.equal(validateDirection("EAL", "LOW", "UP", { data }), null);
+
+  const tsyDown = getDirectionLabel("TCL", "TSY", "DOWN", { data });
+  assert.equal(tsyDown.arrow, "▼");
+  assert.equal(tsyDown.tc, "往 香港");
+  assert.equal(tsyDown.en, "to Hong Kong");
+
+  const tkoUp = getDirectionLabel("TKL", "TKO", "UP", { data });
+  assert.equal(tkoUp.arrow, "▲");
+  assert.equal(tkoUp.tc, "往 寶琳／康城");
+  assert.equal(tkoUp.en, "to Po Lam / LOHAS Park");
+
+  assert.equal(getDirectionLabel("TCL", "HOK", "DOWN", { data }), null);
+});
+
+test("last-used storage serialization, legacy migration, corrupt JSON, and throwing storage resilience", () => {
+  // Round-trip station + direction
+  const encoded = serializeLastUsed({ line: "tcl", sta: "tsy", dir: "down" }, { data });
+  assert.deepEqual(deserializeLastUsed(encoded, { data }), {
+    line: "TCL",
+    sta: "TSY",
+    dir: "DOWN",
+  });
+
+  // Legacy payload without dir migrates cleanly with dir: null
+  assert.deepEqual(deserializeLastUsed('{"line":"TML","sta":"NAC"}', { data }), {
+    line: "TML",
+    sta: "NAC",
+    dir: null,
+  });
+
+  // Invalid direction on valid station keeps line + sta and drops dir
+  assert.deepEqual(deserializeLastUsed('{"line":"TCL","sta":"TSY","dir":"SIDEWAYS"}', { data }), {
+    line: "TCL",
+    sta: "TSY",
+    dir: null,
+  });
+
+  // Invalid direction for terminus drops dir
+  assert.deepEqual(deserializeLastUsed('{"line":"TCL","sta":"HOK","dir":"DOWN"}', { data }), {
+    line: "TCL",
+    sta: "HOK",
+    dir: null,
+  });
+
+  // Invalid station on valid line keeps line, clears sta + dir
+  assert.deepEqual(deserializeLastUsed('{"line":"TCL","sta":"FAKE","dir":"UP"}', { data }), {
+    line: "TCL",
+    sta: null,
+    dir: null,
+  });
+
+  // Corrupt JSON / non-object / invalid line returns null without throwing
+  assert.equal(deserializeLastUsed("{broken json", { data }), null);
+  assert.equal(deserializeLastUsed("[]", { data }), null);
+  assert.equal(deserializeLastUsed("42", { data }), null);
+  assert.equal(deserializeLastUsed('{"line":"NOPE","sta":"TSY"}', { data }), null);
+  assert.equal(deserializeLastUsed(null, { data }), null);
+
+  // Private-browsing / quota-exceeded storage never throws
+  const brokenStorage = {
+    getItem() { throw new Error("SecurityError"); },
+    setItem() { throw new Error("QuotaExceededError"); },
+  };
+  assert.equal(safeStorageGet(brokenStorage, "mtr-next-last"), null);
+  assert.equal(safeStorageSet(brokenStorage, "mtr-next-last", "{}"), false);
+  assert.equal(safeStorageGet(null, "k"), null);
+  assert.equal(safeStorageSet(undefined, "k", "v"), false);
+});
+
+test("hash parsing, serialization, and initial-load precedence over saved last-used state", () => {
+  // Preserves #line=...&sta=... without dir, appends &dir= only when set on multi-dir station
+  assert.equal(buildHashState({ line: "TCL", sta: "TSY", dir: null }, { data }), "#line=TCL&sta=TSY");
+  assert.equal(buildHashState({ line: "TCL", sta: "TSY", dir: "DOWN" }, { data }), "#line=TCL&sta=TSY&dir=DOWN");
+  assert.equal(buildHashState({ line: "TCL", sta: "HOK", dir: "UP" }, { data }), "#line=TCL&sta=HOK");
+  assert.equal(buildHashState({ line: "ISL", sta: null, dir: "UP" }, { data }), "#line=ISL");
+  assert.equal(buildHashState({ line: null, sta: null, dir: null }, { data }), "");
+
+  const savedLast = JSON.stringify({ line: "TCL", sta: "TSY", dir: "DOWN" });
+
+  // No hash on initial load restores last-used station AND direction
+  assert.deepEqual(
+    resolveInitialSelection({ rawHash: "", fromHashChange: false, storedLastRaw: savedLast, data }),
+    { line: "TCL", sta: "TSY", dir: "DOWN", source: "storage" }
+  );
+
+  // Unrelated non-station hash on initial load also restores last-used
+  assert.deepEqual(
+    resolveInitialSelection({ rawHash: "#top", fromHashChange: false, storedLastRaw: savedLast, data }),
+    { line: "TCL", sta: "TSY", dir: "DOWN", source: "storage" }
+  );
+
+  // Explicit hash station ALWAYS wins over saved last-used (without inheriting stale dir)
+  assert.deepEqual(
+    resolveInitialSelection({ rawHash: "#line=EAL&sta=SHT", fromHashChange: false, storedLastRaw: savedLast, data }),
+    { line: "EAL", sta: "SHT", dir: null, source: "hash" }
+  );
+
+  // Explicit hash with direction wins and validates direction
+  assert.deepEqual(
+    resolveInitialSelection({ rawHash: "#line=tml&sta=nac&dir=up", fromHashChange: false, storedLastRaw: savedLast, data }),
+    { line: "TML", sta: "NAC", dir: "UP", source: "hash" }
+  );
+
+  // Explicit hash with invalid direction keeps station and drops bad direction
+  assert.deepEqual(
+    resolveInitialSelection({ rawHash: "#line=TCL&sta=TSY&dir=INVALID", fromHashChange: false, storedLastRaw: savedLast, data }),
+    { line: "TCL", sta: "TSY", dir: null, source: "hash" }
+  );
+
+  // Explicit partial line hash wins over saved last-used
+  assert.deepEqual(
+    resolveInitialSelection({ rawHash: "#line=ISL", fromHashChange: false, storedLastRaw: savedLast, data }),
+    { line: "ISL", sta: null, dir: null, source: "hash" }
+  );
+
+  // In-session hashchange to empty hash resets cleanly instead of snapping back to storage
+  assert.deepEqual(
+    resolveInitialSelection({ rawHash: "", fromHashChange: true, storedLastRaw: savedLast, data }),
+    { line: null, sta: null, dir: null, source: "none" }
+  );
+
+  assert.deepEqual(parseHashState("#line=BAD&sta=TSY", { data }), {
+    hasExplicitHash: true,
+    line: null,
+    sta: null,
+    dir: null,
+  });
+});
+
+test("favorites (pins): legacy migration, add/remove/dedupe/ordering, direction pairs, and max cap", () => {
+  // Legacy station-only pins migrate cleanly with dir: null
+  const legacyRaw = JSON.stringify([
+    { line: "tcl", sta: "hok" },
+    { line: "TKL", sta: "TKO" },
+    { line: "TCL", sta: "HOK", dir: "UP" }, // single-dir terminus normalizes to dir:null -> deduped!
+    { line: "BAD", sta: "XXX" },
+    null,
+    "corrupt",
+    { line: "TCL", sta: "TSY", dir: "DOWN" },
+    { line: "TCL", sta: "TSY", dir: "UP" },
+    { line: "TCL", sta: "TSY", dir: "down" }, // duplicate -> deduped
+  ]);
+  const migrated = deserializePins(legacyRaw, { data });
+  assert.deepEqual(migrated, [
+    { line: "TCL", sta: "HOK", dir: null },
+    { line: "TKL", sta: "TKO", dir: null },
+    { line: "TCL", sta: "TSY", dir: "DOWN" },
+    { line: "TCL", sta: "TSY", dir: "UP" },
+  ]);
+  assert.equal(pinKey(migrated[0]), "TCL-HOK");
+  assert.equal(pinKey(migrated[2]), "TCL-TSY-DOWN");
+  assert.equal(pinKey(migrated[3]), "TCL-TSY-UP");
+
+  // Corrupt JSON returns []
+  assert.deepEqual(deserializePins("not-json", { data }), []);
+  assert.deepEqual(deserializePins("{}", { data }), []);
+
+  // Toggle adds to front (most recently pinned first), allows both directions of same station
+  let pins = [];
+  let res = togglePinItem(pins, { line: "TCL", sta: "TSY", dir: "DOWN" }, { data });
+  assert.equal(res.pinned, true);
+  pins = res.pins;
+
+  res = togglePinItem(pins, { line: "TML", sta: "NAC", dir: "UP" }, { data });
+  assert.equal(res.pinned, true);
+  pins = res.pins;
+  assert.deepEqual(pins.map(pinKey), ["TML-NAC-UP", "TCL-TSY-DOWN"]);
+  assert.equal(isPinnedItem(pins, { line: "TCL", sta: "TSY", dir: "DOWN" }, { data }), true);
+  assert.equal(isPinnedItem(pins, { line: "TCL", sta: "TSY", dir: "UP" }, { data }), false);
+
+  // Toggle existing removes it
+  res = togglePinItem(pins, { line: "TCL", sta: "TSY", dir: "DOWN" }, { data });
+  assert.equal(res.pinned, false);
+  pins = res.pins;
+  assert.deepEqual(pins.map(pinKey), ["TML-NAC-UP"]);
+
+  // Direct remove by key
+  pins = removePinItem(pins, "TML-NAC-UP", { data });
+  assert.deepEqual(pins, []);
+
+  // Respects MAX_PINS cap while keeping newest first
+  const candidates = [
+    { line: "TCL", sta: "TSY", dir: "DOWN" },
+    { line: "TCL", sta: "TSY", dir: "UP" },
+    { line: "TML", sta: "NAC", dir: "DOWN" },
+    { line: "TML", sta: "NAC", dir: "UP" },
+    { line: "TKL", sta: "TKO", dir: "UP" },
+    { line: "TKL", sta: "TKO", dir: "DOWN" },
+    { line: "EAL", sta: "SHT", dir: "UP" },
+    { line: "EAL", sta: "SHT", dir: "DOWN" },
+    { line: "ISL", sta: "ADM", dir: "UP" },
+    { line: "KTL", sta: "KOT", dir: "UP" },
+  ];
+  for (const c of candidates) {
+    pins = togglePinItem(pins, c, { data }).pins;
+  }
+  assert.equal(pins.length, MAX_PINS);
+  assert.equal(pinKey(pins[0]), "KTL-KOT-UP");
+  assert.equal(serializePins(pins, { data }), JSON.stringify(pins));
+});
+
+test("orderDirections puts preferred direction first without hiding opposite direction", () => {
+  const dirs = [
+    { key: "UP", titleTc: "往 東涌" },
+    { key: "DOWN", titleTc: "往 香港" },
+  ];
+  assert.deepEqual(orderDirections(dirs, "DOWN").map(d => d.key), ["DOWN", "UP"]);
+  assert.deepEqual(orderDirections(dirs, "UP").map(d => d.key), ["UP", "DOWN"]);
+  assert.deepEqual(orderDirections(dirs, null).map(d => d.key), ["UP", "DOWN"]);
+  assert.deepEqual(orderDirections(dirs, "NONEXISTENT").map(d => d.key), ["UP", "DOWN"]);
+  // Does not mutate input array
+  assert.deepEqual(dirs.map(d => d.key), ["UP", "DOWN"]);
 });

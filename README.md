@@ -22,7 +22,7 @@ This is it: pick a line → pick a station → see every upcoming train for **bo
 - Auto-refresh every 30 s (API-friendly) with HKT wall clock, visible countdown, manual refresh, and tunnel/offline stale-data retention
 - Stacked service-disruption (`isdelay="Y"`), special-service-arrangement (`status=0`), and upstream clock-skew warnings
 - 1-tap interchange shortcuts (including Central ↔ Hong Kong and Tsim Sha Tsui ↔ East Tsim Sha Tsui pedestrian subways) plus live `⏱ 轉乘對比` transfer feasibility verdicts
-- `★ 常用車站` pinned commute stations, bookmarkable deep links (`#line=TML&sta=TUM`), and last-station memory
+- `★ 常用 · Favorites` pinned stations or station + direction pairs, preferred-direction reordering, bookmarkable deep links (`#line=TML&sta=TUM` with optional `&dir=UP|DOWN`), and last-used station + direction memory
 - 繁體中文 + English, dark mode, mobile-first
 
 ## How it works

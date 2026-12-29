@@ -207,6 +207,43 @@ def build_fixtures():
             "status": 1,
             "message": "successful",
         },
+        ("TCL", "TSY"): {
+            "sys_time": "2026-12-26 00:45:02",
+            "curr_time": "2026-12-26 00:45:00",
+            "data": {
+                "TCL-TSY": {
+                    "curr_time": "2026-12-26 00:45:00",
+                    "UP": [
+                        {"seq": "1", "dest": "TUC", "plat": "3", "time": "2026-12-26 00:50:00", "ttnt": "5", "valid": "Y"}
+                    ],
+                    "DOWN": [
+                        {"seq": "1", "dest": "HOK", "plat": "4", "time": "2026-12-26 00:47:00", "ttnt": "2", "valid": "Y"},
+                        {"seq": "2", "dest": "HOK", "plat": "4", "time": "2026-12-26 00:54:00", "ttnt": "9", "valid": "Y"},
+                    ],
+                }
+            },
+            "isdelay": "N",
+            "status": 1,
+            "message": "successful",
+        },
+        ("TML", "NAC"): {
+            "sys_time": "2026-12-26 00:45:02",
+            "curr_time": "2026-12-26 00:45:00",
+            "data": {
+                "TML-NAC": {
+                    "curr_time": "2026-12-26 00:45:00",
+                    "UP": [
+                        {"seq": "1", "dest": "WKS", "plat": "1", "time": "2026-12-26 00:48:00", "ttnt": "3", "valid": "Y"}
+                    ],
+                    "DOWN": [
+                        {"seq": "1", "dest": "TUM", "plat": "2", "time": "2026-12-26 00:51:00", "ttnt": "6", "valid": "Y"}
+                    ],
+                }
+            },
+            "isdelay": "N",
+            "status": 1,
+            "message": "successful",
+        },
     }
 
 
@@ -384,6 +421,77 @@ def main():
         page.evaluate("() => { location.hash = ''; }")
         page.wait_for_timeout(120)
         record("hashchange-clear-resets-cleanly", page.locator("#result").is_hidden())
+
+        # Feature 4b: Last-used station + direction auto-restore, preferred-direction reordering, station+dir favorites, explicit hash precedence & mobile 390px layout
+        page.locator('#lineChips button[data-line="TCL"]').click()
+        page.locator('#stationGrid button[data-sta="TSY"]').click()
+        page.locator('#dirs .dir-card[data-dir="DOWN"]').wait_for()
+        page.locator('#dirBar button[data-dir-pref="DOWN"]').click()
+        first_dir = page.locator("#dirs .dir-card").first.get_attribute("data-dir")
+        second_dir = page.locator("#dirs .dir-card").nth(1).get_attribute("data-dir")
+        record("preferred-dir-reordered-first-both-visible", first_dir == "DOWN" and second_dir == "UP", f"{first_dir},{second_dir}")
+        record("preferred-dir-in-hash", "#line=TCL&sta=TSY&dir=DOWN" in page.url, page.url)
+
+        page.locator("#pinBtn").click()
+        record("dir-pin-chip-created", page.locator('#pinChips button[data-pin="TCL-TSY-DOWN"]').count() == 1)
+
+        # Also star TML-NAC UP directly from card header
+        page.locator('#lineChips button[data-line="TML"]').click()
+        page.locator('#stationGrid button[data-sta="NAC"]').click()
+        page.locator('#dirs .dir-card[data-dir="UP"]').wait_for()
+        page.locator('#dirs .dir-card[data-dir="UP"] button.dir-pin-btn').click()
+        record("card-dir-pin-chip-created", page.locator('#pinChips button[data-pin="TML-NAC-UP"]').count() == 1)
+
+        # Jump back via TCL-TSY-DOWN favorite chip -> becomes last-used station+direction
+        page.locator('#pinChips button[data-pin="TCL-TSY-DOWN"]').click()
+        page.locator('#dirs .dir-card[data-dir="DOWN"][data-preferred="true"]').wait_for()
+        page.screenshot(path=os.path.join(args.evidence_dir, "07-favorites-direction-desktop.png"))
+
+        # Reopen bare root "/" (no hash) -> auto-restores TCL-TSY + DOWN first!
+        page.goto(args.base_url + "/", wait_until="networkidle")
+        page.locator('#dirs .dir-card[data-dir="DOWN"][data-preferred="true"]').wait_for()
+        restored_first = page.locator("#dirs .dir-card").first.get_attribute("data-dir")
+        record(
+            "last-used-station-and-dir-restored-on-root",
+            restored_first == "DOWN" and "青衣" in page.locator("#stnTitle").inner_text() and page.locator('#pinChips button[data-pin="TCL-TSY-DOWN"]').count() == 1,
+            f"first={restored_first} title={page.locator('#stnTitle').inner_text()}",
+        )
+
+        # Explicit hash bookmark ALWAYS wins over saved last-used while keeping favorites accessible
+        page.goto(args.base_url + "/#line=EAL&sta=SHT", wait_until="networkidle")
+        page.locator('#dirs .dir-card[data-dir="UP"]').wait_for()
+        explicit_first = page.locator("#dirs .dir-card").first.get_attribute("data-dir")
+        record(
+            "explicit-hash-overrides-last-used",
+            "沙田" in page.locator("#stnTitle").inner_text() and explicit_first == "UP" and page.locator('#pinChips button[data-pin="TCL-TSY-DOWN"]').count() == 1,
+            page.locator("#stnTitle").inner_text(),
+        )
+
+        # Verify mobile viewport (~390px): >=44px tap targets and zero horizontal overflow
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.locator('#pinChips button[data-pin="TCL-TSY-DOWN"]').click()
+        page.locator('#dirs .dir-card[data-dir="DOWN"][data-preferred="true"]').wait_for()
+        mobile_metrics = page.evaluate(
+            """
+            () => {
+              const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
+              const targets = [...document.querySelectorAll('#pinChips .pin-jump, #pinChips .pin-del, #pinBtn, #dirBar .dir-pref-btn, .dir-pin-btn')];
+              const minHeight = Math.min(...targets.map(el => el.getBoundingClientRect().height));
+              return { overflow, minHeight, count: targets.length };
+            }
+            """
+        )
+        record(
+            "mobile-390-no-overflow-and-44px-targets",
+            (not mobile_metrics["overflow"]) and mobile_metrics["minHeight"] >= 43.5 and mobile_metrics["count"] >= 5,
+            json.dumps(mobile_metrics),
+        )
+        page.screenshot(path=os.path.join(args.evidence_dir, "08-favorites-direction-mobile.png"))
+
+        # Unpin via remove button persists across reload
+        page.locator('#pinChips button[data-unpin="TML-NAC-UP"]').click()
+        record("unpin-button-removes-favorite", page.locator('#pinChips button[data-pin="TML-NAC-UP"]').count() == 0)
+        page.set_viewport_size({"width": 960, "height": 900})
 
         # Single Read-Only Live MTR Probe (unmocked browser CORS request to rt.data.gov.hk)
         page.evaluate("() => { window.__mockNowMs = null; }")

@@ -4,13 +4,13 @@
 
 - Canonical URL: https://samuelchanx.github.io/mtr-next-train/
 - Source repository: https://github.com/samuelchanx/mtr-next-train (MIT License)
-- Creator: [BeyondLabs Studio](https://beyondlabs.studio/)
+- Creator: [Beyond Labs Studio](https://beyondlabs.studio/)
 
 ## Key Links
 
 - [MTR Next Train Web App](https://samuelchanx.github.io/mtr-next-train/): Live next-train arrivals in any browser, no app install, no registration, zero backend, zero tracking.
 - [GitHub Repository](https://github.com/samuelchanx/mtr-next-train): Static HTML/JS source, station CSV snapshot, and `build_data.py` generator.
-- [BeyondLabs Studio](https://beyondlabs.studio/): Creator studio website.
+- [Beyond Labs Studio](https://beyondlabs.studio/): Creator studio website.
 - [data.gov.hk — MTR Next Train Dataset](https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data): Official real-time arrival data source.
 
 ## Covered MTR Lines (All 10 Heavy-Rail Lines, 98 Unique Stations)
@@ -32,7 +32,7 @@
 - Auto-refresh every 30 seconds with HKT (`UTC+8`) clock, manual refresh button, and graceful stale-card retention when offline or rate-limited
 - Stacked service-disruption (`isdelay="Y"`), special-service-arrangement (`status=0`), and upstream feed-lag banners, plus late-night last-train notices and data-absence handling (`curr_time: "-"`)
 - One-tap interchange shortcuts (same-code stations plus Central ↔ Hong Kong and Tsim Sha Tsui ↔ East Tsim Sha Tsui subways) and live `⏱ 轉乘對比` transfer feasibility evaluation
-- Pinned commute stations (`★ 常用車站`), bookmarkable hash deep links (`#line=<LINE>&sta=<STA>`), and `localStorage` memory for the last selected station
+- Pinned commute favorites (`★ 常用 · Favorites`) for stations or station + direction pairs, preferred-direction ordering, bookmarkable hash deep links (`#line=<LINE>&sta=<STA>` with optional `&dir=UP|DOWN`), and `localStorage` memory for the last selected station and direction
 - Collapsible directory of all 10 lines and their stations
 - Bilingual Traditional Chinese and English UI, mobile-first layout, automatic light and dark mode (`prefers-color-scheme`)
 

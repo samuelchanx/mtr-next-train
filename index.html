@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="MTR 下一班車 Next Train — 港鐵實時到站（免安裝 App）">
 <meta name="twitter:description" content="Live MTR next-train arrivals for every line and station, right in your browser.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"MTR 下一班車 · MTR Next Train","alternateName":"港鐵實時班次查詢","url":"https://samuelchanx.github.io/mtr-next-train/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-Hant","en"],"description":"Live MTR next-train arrival times for all MTR lines and stations in the browser, no app install required.","creator":{"@type":"Organization","name":"BeyondLabs Studio","url":"https://beyondlabs.studio/"},"author":{"@type":"Organization","name":"BeyondLabs Studio","url":"https://beyondlabs.studio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"HKD"},"featureList":["Real-time next train arrivals","All 10 MTR lines","Branch and short-turn clarity","Interchange transfer feasibility","Auto refresh","Traditional Chinese and English"]}
+{"@context":"https://schema.org","@type":"WebApplication","name":"MTR 下一班車 · MTR Next Train","alternateName":"港鐵實時班次查詢","url":"https://samuelchanx.github.io/mtr-next-train/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["zh-Hant","en"],"description":"Live MTR next-train arrival times for all MTR lines and stations in the browser, no app install required.","creator":{"@type":"Organization","name":"Beyond Labs Studio","url":"https://beyondlabs.studio/"},"author":{"@type":"Organization","name":"Beyond Labs Studio","url":"https://beyondlabs.studio/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"HKD"},"featureList":["Real-time next train arrivals","All 10 MTR lines","Branch and short-turn clarity","Interchange transfer feasibility","Favorite stations and preferred direction pinning","Auto refresh","Traditional Chinese and English"]}
 </script>
 <script src="data.js"></script>
 <script src="schedule.js"></script>
@@ -60,6 +60,32 @@
   .chip .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
   .chip small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
   .chip[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); font-weight: 600; }
+  .pin-pill {
+    display: inline-flex; align-items: stretch; max-width: 100%;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+    overflow: hidden; transition: border-color .15s, box-shadow .15s;
+  }
+  .pin-pill[data-active="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .pin-pill .chip.pin-jump {
+    border: none; border-radius: 0; background: transparent; box-shadow: none;
+    min-height: 44px; padding: 8px 10px 8px 13px; min-width: 0; max-width: 100%;
+  }
+  .pin-pill .chip.pin-jump[aria-pressed="true"] { box-shadow: none; font-weight: 600; }
+  .pin-sta { white-space: nowrap; }
+  .pin-dir {
+    display: inline-block; font-size: 12px; font-weight: 600; color: var(--ink);
+    background: var(--tag-bg); border-radius: 999px; padding: 2px 8px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 148px;
+  }
+  .pin-pill .chip.pin-jump small { white-space: nowrap; }
+  .pin-del {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    min-width: 44px; min-height: 44px; padding: 0; border: none;
+    border-left: 1px solid var(--line); background: transparent;
+    color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer;
+    transition: background-color .15s, color .15s;
+  }
+  .pin-del:hover, .pin-del:focus-visible { background: var(--danger-bg); color: var(--danger); }
   #stationGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
   .stn {
     background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
@@ -77,9 +103,11 @@
   .station-title { font-size: 22px; font-weight: 700; }
   .station-title .en { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 6px; }
   .pin-btn, .xfer-chip {
-    font-size: 12px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    font-size: 12.5px; padding: 4px 11px; border-radius: 999px; cursor: pointer;
     background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 4px;
   }
+  .pin-btn { min-height: 44px; padding: 6px 13px; font-size: 13px; }
   .pin-btn[aria-pressed="true"], .xfer-chip[aria-expanded="true"] {
     border-color: var(--accent); color: var(--accent); font-weight: 600;
   }
@@ -137,15 +165,51 @@
   .verdict.catchable { background: var(--ok-bg); color: var(--ok-ink); }
   .verdict.tight { background: var(--warn-bg); color: var(--warn-ink); }
   .verdict.missed_last, .verdict.closed { background: var(--danger-bg); color: var(--danger); }
-  /* directions & trains */
+  /* direction preference bar & cards */
+  .dir-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px;
+  }
+  .dir-bar[hidden] { display: none; }
+  .dir-bar-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 2px; }
+  .dir-pref-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 44px; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+    background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
+    font-size: 13.5px; font-weight: 500; transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  .dir-pref-btn small { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .dir-pref-btn[aria-pressed="true"] {
+    border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent);
+    color: var(--accent); font-weight: 700;
+  }
+  .dir-pref-btn[aria-pressed="true"] small { color: var(--accent); }
   .dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; transition: opacity .15s; }
   .dirs.is-stale { opacity: .78; }
   @media (max-width: 560px) { .dirs { grid-template-columns: 1fr; } }
-  .dir-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .dir-card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden;
+    transition: border-color .15s, box-shadow .15s, opacity .15s;
+  }
+  .dir-card.is-preferred { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .dir-card.is-secondary { opacity: .88; }
   .dir-card.full-span { grid-column: 1 / -1; }
   .dir-head { padding: 10px 14px 8px; border-bottom: 1px solid var(--line); }
-  .dir-title { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .dir-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .dir-title { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
   .dir-arrow { font-size: 13px; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 6px; }
+  .dir-pref-badge {
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    background: var(--tag-bg); border: 1px solid var(--accent);
+    border-radius: 999px; padding: 1px 7px; white-space: nowrap;
+  }
+  .dir-pin-btn {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    min-width: 44px; min-height: 44px; margin: -6px -8px -6px 0; border-radius: 10px;
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-size: 18px; line-height: 1; cursor: pointer; transition: color .15s, background-color .15s, border-color .15s;
+  }
+  .dir-pin-btn:hover, .dir-pin-btn:focus-visible { background: var(--tag-bg); color: var(--ink); }
+  .dir-pin-btn[aria-pressed="true"] { color: var(--accent); }
   .dir-dests { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .last-train-note {
     margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--warn-ink);
@@ -195,7 +259,7 @@
   </header>
 
   <section class="step" id="pinSection" hidden>
-    <div class="step-label">★ 常用車站</div>
+    <div class="step-label">★ 常用 · Favorites</div>
     <div id="pinChips"></div>
   </section>
 
@@ -223,6 +287,7 @@
     <div id="banner" role="status" aria-live="polite"></div>
     <div id="error" role="alert"></div>
     <div id="xferPanel" hidden></div>
+    <div class="dir-bar" id="dirBar" role="group" aria-label="優先方向 Preferred direction" hidden></div>
     <div class="dirs" id="dirs"></div>
   </section>
 
@@ -240,7 +305,7 @@
     自動每 30 秒更新 · 資料來源：
     <a href="https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data" target="_blank" rel="noopener">data.gov.hk — MTR Next Train</a>（資料僅供參考）
     · <a href="https://github.com/samuelchanx/mtr-next-train" target="_blank" rel="noopener">GitHub</a>
-    · 製作 / Built by <a href="https://beyondlabs.studio/" target="_blank" rel="noopener">BeyondLabs Studio</a>
+    · 製作 / Built by <a href="https://beyondlabs.studio/" target="_blank" rel="noopener">Beyond Labs Studio</a>
   </footer>
 </div>
 
@@ -249,20 +314,36 @@
   "use strict";
   const $ = s => document.querySelector(s);
   const REFRESH_SECS = 30;
-  const MAX_PINS = 6;
   const PINS_STORAGE_KEY = "mtr-next-pins";
   const LAST_STORAGE_KEY = "mtr-next-last";
   const API = "https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php";
 
   const {
+    MAX_PINS,
     formatHktClock,
     normalizeScheduleResponse,
     evaluateTransferFeasibility,
+    getStationDirs,
+    validateDirection,
+    getDirectionLabel,
+    pinKey,
+    deserializePins,
+    serializePins,
+    isPinnedItem,
+    togglePinItem,
+    removePinItem,
+    serializeLastUsed,
+    buildHashState,
+    resolveInitialSelection,
+    orderDirections,
+    safeStorageGet,
+    safeStorageSet,
   } = window.MTRSchedule;
 
   const state = {
     line: null,
     sta: null,
+    dir: null,
     busy: false,
     left: REFRESH_SECS,
     renderedKey: null,
@@ -299,57 +380,73 @@
     $("#clock").textContent = hkt ? `${hkt} HKT` : "";
   }
 
-  /* ---------- pins (favorite commute stations) ---------- */
+  /* ---------- pins (favorite stations & station+direction pairs) ---------- */
   function loadPins() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(PINS_STORAGE_KEY) || "[]");
-      if (!Array.isArray(raw)) return [];
-      const valid = [];
-      const seen = new Set();
-      for (const item of raw) {
-        if (!item || typeof item !== "object") continue;
-        const line = String(item.line || "").trim().toUpperCase();
-        const sta = String(item.sta || "").trim().toUpperCase();
-        const k = `${line}-${sta}`;
-        if (stationByCode[line]?.[sta] && !seen.has(k)) {
-          seen.add(k);
-          valid.push({ line, sta });
-        }
-      }
-      return valid.slice(0, MAX_PINS);
-    } catch {
-      return [];
-    }
+    const raw = safeStorageGet(window.localStorage, PINS_STORAGE_KEY);
+    return deserializePins(raw, { maxPins: MAX_PINS });
   }
 
   function savePins() {
-    try {
-      localStorage.setItem(PINS_STORAGE_KEY, JSON.stringify(state.pins));
-    } catch {}
+    safeStorageSet(window.localStorage, PINS_STORAGE_KEY, serializePins(state.pins, { maxPins: MAX_PINS }));
   }
 
-  function isPinned(line, sta) {
-    return state.pins.some(p => p.line === line && p.sta === sta);
+  function currentPinTarget() {
+    if (!state.line || !state.sta) return null;
+    const dirs = getStationDirs(state.line, state.sta);
+    return {
+      line: state.line,
+      sta: state.sta,
+      dir: dirs.length > 1 ? state.dir : null,
+    };
   }
 
-  function togglePin() {
-    if (!state.line || !state.sta) return;
-    if (isPinned(state.line, state.sta)) {
-      state.pins = state.pins.filter(p => !(p.line === state.line && p.sta === state.sta));
-    } else {
-      state.pins = [{ line: state.line, sta: state.sta }, ...state.pins].slice(0, MAX_PINS);
-    }
+  function togglePinForTarget(target) {
+    if (!target || !target.line || !target.sta) return;
+    const result = togglePinItem(state.pins, target, { maxPins: MAX_PINS });
+    state.pins = result.pins;
     savePins();
     renderPins();
     renderPinButton();
+    if (state.currentNorm && state.currentNorm.kind === "ok") {
+      renderNormalizedSchedule(state.currentNorm);
+    }
+  }
+
+  function togglePin() {
+    togglePinForTarget(currentPinTarget());
+  }
+
+  function removePinByKey(targetKey) {
+    state.pins = removePinItem(state.pins, targetKey, { maxPins: MAX_PINS });
+    savePins();
+    renderPins();
+    renderPinButton();
+    if (state.currentNorm && state.currentNorm.kind === "ok") {
+      renderNormalizedSchedule(state.currentNorm);
+    }
   }
 
   function renderPinButton() {
     const btn = $("#pinBtn");
-    if (!state.line || !state.sta) return;
-    const pinned = isPinned(state.line, state.sta);
+    const target = currentPinTarget();
+    if (!target) return;
+    const s = stationByCode[target.line]?.[target.sta];
+    const pinned = isPinnedItem(state.pins, target);
+    const dirLabel = target.dir ? getDirectionLabel(target.line, target.sta, target.dir) : null;
     btn.setAttribute("aria-pressed", String(pinned));
-    btn.textContent = pinned ? "★ 已收藏" : "☆ 收藏";
+    if (dirLabel) {
+      btn.textContent = pinned ? "★ 已收藏此方向" : "☆ 收藏此方向";
+      btn.setAttribute(
+        "aria-label",
+        `${pinned ? "取消收藏" : "收藏"} ${s ? s.tc : target.sta} ${dirLabel.tc} / ${pinned ? "Unpin" : "Pin"} ${s ? s.en : target.sta} ${dirLabel.en}`
+      );
+    } else {
+      btn.textContent = pinned ? "★ 已收藏" : "☆ 收藏";
+      btn.setAttribute(
+        "aria-label",
+        `${pinned ? "取消收藏" : "收藏"} ${s ? s.tc : target.sta} / ${pinned ? "Unpin" : "Pin"} ${s ? s.en : target.sta}`
+      );
+    }
   }
 
   function renderPins() {
@@ -366,15 +463,100 @@
       const l = lineByCode[p.line];
       const s = stationByCode[p.line]?.[p.sta];
       if (!l || !s) continue;
+      const key = pinKey(p);
+      const dirLabel = p.dir ? getDirectionLabel(p.line, p.sta, p.dir) : null;
+      const active = state.line === p.line && state.sta === p.sta && (p.dir ? state.dir === p.dir : !state.dir);
+
+      const pill = document.createElement("div");
+      pill.className = "pin-pill";
+      pill.dataset.active = String(active);
+
       const b = document.createElement("button");
-      b.className = "chip";
+      b.className = "chip pin-jump";
       b.type = "button";
-      b.dataset.pin = `${p.line}-${p.sta}`;
-      const active = state.line === p.line && state.sta === p.sta;
+      b.dataset.pin = key;
+      b.dataset.pinLine = p.line;
+      b.dataset.pinSta = p.sta;
+      if (p.dir) b.dataset.pinDir = p.dir;
       b.setAttribute("aria-pressed", String(active));
-      b.innerHTML = `<span class="dot" style="background:${esc(l.color)}"></span>${esc(s.tc)}<small>${esc(l.tc)}</small>`;
-      b.onclick = () => selectLine(p.line, p.sta);
-      box.appendChild(b);
+      const dirHtml = dirLabel
+        ? `<span class="pin-dir">${esc(dirLabel.arrow)} ${esc(dirLabel.tc)}</span>`
+        : "";
+      b.innerHTML = `<span class="dot" style="background:${esc(l.color)}"></span><span class="pin-sta">${esc(s.tc)}</span>${dirHtml}<small>${esc(l.tc)}</small>`;
+      b.onclick = () => selectLine(p.line, p.sta, p.dir || null);
+
+      const del = document.createElement("button");
+      del.className = "pin-del";
+      del.type = "button";
+      del.dataset.unpin = key;
+      del.title = "移除 / Remove";
+      del.setAttribute(
+        "aria-label",
+        dirLabel
+          ? `移除常用：${s.tc} ${dirLabel.tc} / Remove favorite ${s.en} ${dirLabel.en}`
+          : `移除常用：${s.tc} / Remove favorite ${s.en}`
+      );
+      del.textContent = "×";
+      del.onclick = () => removePinByKey(key);
+
+      pill.appendChild(b);
+      pill.appendChild(del);
+      box.appendChild(pill);
+    }
+  }
+
+  function renderDirBar() {
+    const bar = $("#dirBar");
+    if (!state.line || !state.sta) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    const dirs = getStationDirs(state.line, state.sta);
+    if (dirs.length <= 1) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    bar.hidden = false;
+    bar.innerHTML = `<span class="dir-bar-label">方向 Direction</span>`;
+
+    const bothBtn = document.createElement("button");
+    bothBtn.type = "button";
+    bothBtn.className = "dir-pref-btn";
+    bothBtn.dataset.dirPref = "";
+    bothBtn.setAttribute("aria-pressed", String(!state.dir));
+    bothBtn.innerHTML = `雙向 <small>Both</small>`;
+    bothBtn.onclick = () => setPreferredDir(null);
+    bar.appendChild(bothBtn);
+
+    for (const dirKey of dirs) {
+      const label = getDirectionLabel(state.line, state.sta, dirKey);
+      if (!label) continue;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dir-pref-btn";
+      btn.dataset.dirPref = dirKey;
+      btn.setAttribute("aria-pressed", String(state.dir === dirKey));
+      btn.textContent = `${label.arrow} ${label.tc}`;
+      btn.onclick = () => setPreferredDir(dirKey);
+      bar.appendChild(btn);
+    }
+  }
+
+  function setPreferredDir(rawDir) {
+    if (!state.line || !state.sta) return;
+    const dirs = getStationDirs(state.line, state.sta);
+    const nextDir = dirs.length > 1 ? validateDirection(state.line, state.sta, rawDir) : null;
+    if (nextDir === state.dir) return;
+    state.dir = nextDir;
+    syncUrl();
+    save();
+    renderPins();
+    renderPinButton();
+    renderDirBar();
+    if (state.currentNorm && state.currentNorm.kind === "ok") {
+      renderNormalizedSchedule(state.currentNorm);
     }
   }
 
@@ -516,19 +698,40 @@
     }
 
     box.innerHTML = "";
-    const singleDir = norm.directions.length === 1;
+    const orderedDirs = orderDirections(norm.directions, state.dir);
+    const singleDir = orderedDirs.length === 1;
+    const hasPreferred = Boolean(state.dir && !singleDir && orderedDirs.some(d => d.key === state.dir));
     const lineColor = lineByCode[norm.line]?.color || "#007D80";
+    const curStation = stationByCode[norm.line]?.[norm.sta];
 
-    for (const d of norm.directions) {
+    for (const d of orderedDirs) {
+      const isPreferred = Boolean(hasPreferred && d.key === state.dir);
+      const isSecondary = Boolean(hasPreferred && d.key !== state.dir);
+      const pinnedDir = !singleDir && isPinnedItem(state.pins, { line: norm.line, sta: norm.sta, dir: d.key });
       const card = document.createElement("div");
-      card.className = `dir-card${singleDir ? " full-span" : ""}`;
+      card.className = `dir-card${singleDir ? " full-span" : ""}${isPreferred ? " is-preferred" : ""}${isSecondary ? " is-secondary" : ""}`;
       card.dataset.dir = d.key;
+      if (isPreferred) card.dataset.preferred = "true";
+
+      const pinBtnHtml = singleDir
+        ? ""
+        : `<button type="button" class="dir-pin-btn" data-dir-pin="${esc(d.key)}" aria-pressed="${pinnedDir}" title="${pinnedDir ? "取消收藏此方向 / Unpin direction" : "收藏此方向 / Pin direction"}" aria-label="${pinnedDir ? "取消收藏" : "收藏"} ${esc(curStation ? curStation.tc : norm.sta)} ${esc(d.titleTc)}">${pinnedDir ? "★" : "☆"}</button>`;
+
       card.innerHTML = `
         <div class="dir-head">
-          <div class="dir-title"><span class="dir-arrow">${esc(d.arrow)}</span>${esc(d.titleTc)}</div>
+          <div class="dir-head-row">
+            <div class="dir-title"><span class="dir-arrow">${esc(d.arrow)}</span>${esc(d.titleTc)}${isPreferred ? `<span class="dir-pref-badge">★ 優先</span>` : ""}</div>
+            ${pinBtnHtml}
+          </div>
           ${d.subtitleTc ? `<div class="dir-dests">${esc(d.subtitleTc)}</div>` : ""}
           ${d.lastTrainNotice ? `<div class="last-train-note">🌙 ${esc(d.lastTrainNotice)}</div>` : ""}
         </div>`;
+
+      const dirPinBtn = card.querySelector(".dir-pin-btn");
+      if (dirPinBtn) {
+        dirPinBtn.onclick = () => togglePinForTarget({ line: norm.line, sta: norm.sta, dir: d.key });
+      }
+
       if (!d.trains.length) {
         card.insertAdjacentHTML("beforeend", `<div class="empty">${esc(d.emptyText || "此方向暫無實時班次")}</div>`);
       } else {
@@ -814,10 +1017,12 @@
   }
 
   /* ---------- selection & URL state ---------- */
-  function selectLine(code, keepOrTargetSta = false) {
+  function selectLine(code, keepOrTargetSta = false, targetDir = null) {
     const cleanLine = String(code || "").trim().toUpperCase();
     if (!lineByCode[cleanLine]) return;
-    state.line = cleanLine;
+
+    const prevLine = state.line;
+    const prevSta = state.sta;
 
     let nextSta = null;
     if (typeof keepOrTargetSta === "string") {
@@ -827,13 +1032,22 @@
       nextSta = state.sta;
     }
 
+    const dirs = nextSta ? getStationDirs(cleanLine, nextSta) : [];
+    const nextDir = nextSta && dirs.length > 1
+      ? validateDirection(cleanLine, nextSta, targetDir)
+      : null;
+
+    state.line = cleanLine;
     state.sta = nextSta;
+    state.dir = nextDir;
+
     if (!state.sta) {
       if (activeCtrl) activeCtrl.abort();
       if (xferCtrl) xferCtrl.abort();
       reqSeq += 1;
       state.busy = false;
       state.xferOpen = false;
+      $("#dirBar").hidden = true;
       $("#result").hidden = true;
     }
     syncUrl();
@@ -841,18 +1055,40 @@
     renderPins();
     renderLines();
     renderStations();
-    if (state.sta) showStation();
+
+    if (state.sta) {
+      if (prevLine === state.line && prevSta === state.sta && state.currentNorm) {
+        renderPinButton();
+        renderDirBar();
+        if (state.currentNorm.kind === "ok") {
+          renderNormalizedSchedule(state.currentNorm);
+        }
+      } else {
+        showStation();
+      }
+    }
   }
 
-  function selectStation(code) {
+  function selectStation(code, targetDir = null) {
     const cleanSta = String(code || "").trim().toUpperCase();
     if (!state.line || !stationByCode[state.line]?.[cleanSta]) return;
+    const prevSta = state.sta;
+    const dirs = getStationDirs(state.line, cleanSta);
     state.sta = cleanSta;
+    state.dir = dirs.length > 1 ? validateDirection(state.line, cleanSta, targetDir) : null;
     syncUrl();
     save();
     renderPins();
     renderStations();
-    showStation();
+    if (prevSta === state.sta && state.currentNorm) {
+      renderPinButton();
+      renderDirBar();
+      if (state.currentNorm.kind === "ok") {
+        renderNormalizedSchedule(state.currentNorm);
+      }
+    } else {
+      showStation();
+    }
   }
 
   function showStation() {
@@ -874,6 +1110,7 @@
     setAlerts([]);
     setError("");
     renderHeader();
+    renderDirBar();
     renderXferPanel();
     renderSingleStatusCard("載入中…");
     load();
@@ -883,40 +1120,32 @@
   }
 
   function syncUrl() {
-    const h = state.line ? `#line=${state.line}${state.sta ? `&sta=${state.sta}` : ""}` : "";
+    const h = buildHashState({ line: state.line, sta: state.sta, dir: state.dir });
     const base = `${location.pathname}${location.search}`;
     history.replaceState(null, "", h ? `${base}${h}` : base);
   }
 
   function save() {
-    try {
-      localStorage.setItem(LAST_STORAGE_KEY, JSON.stringify({ line: state.line, sta: state.sta }));
-    } catch {}
+    safeStorageSet(
+      window.localStorage,
+      LAST_STORAGE_KEY,
+      serializeLastUsed({ line: state.line, sta: state.sta, dir: state.dir })
+    );
   }
 
   function restore(fromHashChange = false) {
-    const rawHash = location.hash.slice(1);
-    const p = new URLSearchParams(rawHash);
-    let line = p.get("line");
-    let sta = p.get("sta");
-
-    state.line = null;
-    state.sta = null;
-
-    if (!rawHash && !fromHashChange) {
-      try {
-        ({ line, sta } = JSON.parse(localStorage.getItem(LAST_STORAGE_KEY) || "{}"));
-      } catch {}
-    }
-
-    const cleanLine = String(line || "").trim().toUpperCase();
-    const cleanSta = String(sta || "").trim().toUpperCase();
-    if (cleanLine && lineByCode[cleanLine]) {
-      state.line = cleanLine;
-      if (cleanSta && stationByCode[cleanLine]?.[cleanSta]) {
-        state.sta = cleanSta;
-      }
-    }
+    const storedLastRaw = fromHashChange
+      ? null
+      : safeStorageGet(window.localStorage, LAST_STORAGE_KEY);
+    const resolved = resolveInitialSelection({
+      rawHash: location.hash,
+      fromHashChange,
+      storedLastRaw,
+    });
+    state.line = resolved.line;
+    state.sta = resolved.sta;
+    const dirs = state.line && state.sta ? getStationDirs(state.line, state.sta) : [];
+    state.dir = dirs.length > 1 ? resolved.dir : null;
   }
 
   /* ---------- line/station directory (static content for readers & search engines) ---------- */
@@ -947,20 +1176,32 @@
   });
 
   window.addEventListener("hashchange", () => {
-    const prev = `${state.line || ""}-${state.sta || ""}`;
+    const prevStation = `${state.line || ""}-${state.sta || ""}`;
+    const prevFull = `${prevStation}-${state.dir || ""}`;
     restore(true);
-    if (`${state.line || ""}-${state.sta || ""}` === prev) return;
+    const nextStation = `${state.line || ""}-${state.sta || ""}`;
+    const nextFull = `${nextStation}-${state.dir || ""}`;
+    if (nextFull === prevFull) return;
     renderPins();
     renderLines();
     renderStations();
     if (state.sta) {
-      showStation();
+      if (nextStation === prevStation && state.currentNorm) {
+        renderPinButton();
+        renderDirBar();
+        if (state.currentNorm.kind === "ok") {
+          renderNormalizedSchedule(state.currentNorm);
+        }
+      } else {
+        showStation();
+      }
     } else {
       if (activeCtrl) activeCtrl.abort();
       if (xferCtrl) xferCtrl.abort();
       reqSeq += 1;
       state.busy = false;
       state.xferOpen = false;
+      $("#dirBar").hidden = true;
       $("#result").hidden = true;
     }
   });
