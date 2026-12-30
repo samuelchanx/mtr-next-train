@@ -4,13 +4,12 @@
 
 - Canonical URL: https://samuelchanx.github.io/mtr-next-train/
 - Source repository: https://github.com/samuelchanx/mtr-next-train (MIT License)
-- Creator: [Beyond Labs Studio](https://beyondlabs.studio/)
+- Creator: [Samuel Chan](https://github.com/samuelchanx)
 
 ## Key Links
 
 - [MTR Next Train Web App](https://samuelchanx.github.io/mtr-next-train/): Live next-train arrivals in any browser, no app install, no registration, zero backend, zero tracking.
 - [GitHub Repository](https://github.com/samuelchanx/mtr-next-train): Static HTML/JS source, station CSV snapshot, and `build_data.py` generator.
-- [Beyond Labs Studio](https://beyondlabs.studio/): Creator studio website.
 - [data.gov.hk — MTR Next Train Dataset](https://data.gov.hk/tc-data/dataset/mtr-data2-nexttrain-data): Official real-time arrival data source.
 
 ## Covered MTR Lines (All 10 Heavy-Rail Lines, 98 Unique Stations)
